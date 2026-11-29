@@ -250,6 +250,18 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <Link href="/antigravity-neon-orchestrator-quota" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] shadow-soft md:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]">
+          <span>新教程 · Antigravity</span>
+          <span>Neon High / Hydrogen High / 50 小时清单</span>
+        </div>
+        <h2 className="mt-5 font-serif text-2xl font-black leading-relaxed md:text-3xl">先把规划交给 Neon，把执行交给 Hydrogen。</h2>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">
+          按 2026-11-29 的官方文档和公开帖整理 Orchestrator 搭配，并对照一份自称超过 50 小时的个人清单。数字都是官方或原作者的说法，本站没有复测。
+        </p>
+        <span className="mt-6 inline-block border-b border-[#d6b47b] pb-1 text-base text-[#e9bf78]">阅读 Orchestrator 省额度教程 →</span>
+      </Link>
+
       <Link href="/claude-install-as-app" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] shadow-soft md:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]">
           <span>新指南 · Claude Install as app</span>
