@@ -280,7 +280,7 @@ export default function AntigravityModelUpgradePage() {
               CLI 则是运行 <code>/model</code>，在 Orchestrator 一行用左右方向键选择 Planner（Neon / Carbon / Argon），执行侧固定为 Hydrogen。CLI 里 Orchestrator 的推理预算是固定的，<code>/effort</code> 对它不适用。Enterprise 的 Orchestrator 只允许 Carbon High 加 Hydrogen High。
             </p>
             <p>
-              2026-11-12 的官方博客 <Out href={blogUrl}>Gemini 4 Hydrogen and Orchestrator</Out> 给出过一组实验室数据：在 Terminal-Bench 4.1 上，Orchestrator 的任务成功率接近单独使用 Carbon，平均少用 24% 配额、快 19%。这是当天的官方基准，不是这次升级的新数字，也不是某个独立开发者项目的实测。
+              2026-11-12 的官方博客 <Out href={blogUrl}>Gemini 4 Hydrogen and Orchestrator</Out> 给出过一组实验室数据：在 Terminal-Bench 4.1 上，Orchestrator 的任务成功率接近单独使用 Carbon，平均少用 24% 配额、快 19%。这是当天的官方基准，不是这次升级的新数字，也不是某个独立开发者项目的实测。规划模型和执行模型怎么继续搭配、怎么少烧 Neon 的额度，见 <Link href="/antigravity-neon-orchestrator-quota">Orchestrator 模型搭配与 50 小时清单</Link>。那篇核对于 2026-11-29，数字来自官方或原帖作者，本站同样没有复测耗额。
             </p>
             <Shot
               src={`${img}/mohan-orchestrator-settings-1448x562.jpg`}
@@ -430,7 +430,7 @@ export default function AntigravityModelUpgradePage() {
               </li>
             </ul>
             <p>
-              另一篇实测教程是 <Link href="/ui-ux-pro-max-skill-tutorial">UI UX Pro Max</Link>，讲的是同一份 brief 的两张营销页。滚动叙事落地页在 <Link href="/scroll-world-landing-page-tutorial">Scroll-World 拆解</Link>。它们和这次的模型档位、进度清单不是同一件事。
+              同一套 Antigravity 更新里，怎么把规划交给 Neon、执行交给 Hydrogen，见 <Link href="/antigravity-neon-orchestrator-quota">Orchestrator 模型搭配与 50 小时清单</Link>。另外两篇实测教程是 <Link href="/ui-ux-pro-max-skill-tutorial">UI UX Pro Max</Link> 和 <Link href="/scroll-world-landing-page-tutorial">Scroll-World 落地页拆解</Link>，讲的是营销页和滚动叙事，和这次的模型档位、进度清单不是同一件事。
             </p>
           </section>
 

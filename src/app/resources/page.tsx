@@ -56,6 +56,20 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <Link href="/antigravity-neon-orchestrator-quota" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新教程 · Antigravity</span><span>Neon High / Hydrogen High / 50 小时清单</span></div>
+        <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">先把规划交给 Neon，把执行交给 Hydrogen。</h2>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">按 2026-11-29 的官方文档和公开帖整理 Orchestrator 搭配，并对照一份自称超过 50 小时的个人清单。数字都是官方或原作者的说法，本站没有复测。</p>
+        <span className="mt-6 inline-block border-b border-[#d6b47b] pb-1 text-base text-[#e9bf78]">阅读 Orchestrator 省额度教程 →</span>
+      </Link>
+
+      <Link href="/claude-install-as-app" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新指南 · Claude Install as app</span><span>beta / 6.28899.0 / Mac 与 Windows</span></div>
+        <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">把网页小工具装成带图标和窗口的桌面应用。</h2>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">按官方帮助中心、介绍文和演示视频整理安装、三档权限和卸载。本站这次没有在 Mac 或 Windows 上真机复测。材料核对于 2026-11-25。</p>
+        <span className="mt-6 inline-block border-b border-[#d6b47b] pb-1 text-base text-[#e9bf78]">阅读 Install as app 上手指南 →</span>
+      </Link>
+
       <Link href="/antigravity-model-upgrade-checklist" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新实测教程 · Antigravity</span><span>Hydrogen / 付费 Pro Carbon / 进度清单</span></div>
         <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">Hydrogen 全员可用，付费 Pro 在 Antigravity 里解锁 Carbon。</h2>

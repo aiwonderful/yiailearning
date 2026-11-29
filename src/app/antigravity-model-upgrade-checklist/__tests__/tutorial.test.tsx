@@ -35,6 +35,9 @@ it('publishes the Antigravity model upgrade tutorial from the 2026-11-24 sources
   expect(home).toContain('href="/antigravity-model-upgrade-checklist"');
   expect(resources).toContain('href="/antigravity-model-upgrade-checklist"');
   expect(roadmap).toContain('/antigravity-model-upgrade-checklist');
+  expect(page).toContain('/antigravity-neon-orchestrator-quota');
+  expect(home).toContain('href="/antigravity-neon-orchestrator-quota"');
+  expect(resources).toContain('href="/antigravity-neon-orchestrator-quota"');
 
   for (const url of [
     'https://x.com/_mohansolo/status/2124960419429458207',
