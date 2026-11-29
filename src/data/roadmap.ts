@@ -93,6 +93,11 @@ export const roadmapStages: RoadmapStage[] = [
         heading: '动手做什么',
         bullets: [
           [
+            text('如果用 Antigravity，并想少烧一点 Gemini 4 Neon 的额度，先读'),
+            link('/antigravity-neon-orchestrator-quota', 'Orchestrator 模型搭配与 50 小时清单'),
+            text('：在设置里把规划交给 Neon、执行交给 Hydrogen，思考档从 Neon High + Hydrogen High 起，再按任务往下减。材料核对于 2026-11-29，文中数字是官方或原帖作者的说法，本站没有复测。'),
+          ],
+          [
             text('照'),
             link('/loop-engineer', 'Loop Engineering 学习与实践指南'),
             text('完整跑一遍，把一个真实需求拆成循环，跑三轮以上，把每一轮的指令和结果记下来。'),
