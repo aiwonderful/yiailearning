@@ -26,7 +26,8 @@ it('publishes the Antigravity Neon orchestrator quota tutorial from the 2026-11-
   expect(page).toContain('个人工作流，不是官方文档');
   expect(page).toContain('是他的偏好，不是官方建议');
   expect(page).toContain('/antigravity-model-upgrade-checklist');
-  expect(page).toContain('PR #15');
+  expect(page).toContain('Antigravity 模型升级与清单功能');
+  expect(page).not.toContain('尚未合并的 PR #15');
   expect(page).toContain('2026-11-30');
   expect(page).toContain('v2.35.0');
   expect(page).toContain('v2.36.0');
@@ -60,7 +61,6 @@ it('publishes the Antigravity Neon orchestrator quota tutorial from the 2026-11-
     'https://antigravity.google/docs/changelog/',
     'https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/',
     'https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/',
-    'https://github.com/aiwonderful/yiailearning/pull/15',
   ]) {
     expect(page).toContain(url);
   }

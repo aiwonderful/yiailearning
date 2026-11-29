@@ -38,7 +38,6 @@ const quPost = 'https://x.com/quxiaosheng/status/2126936063986077813';
 const cardPost = 'https://x.com/MrCard007/status/2126882169708831144';
 const miclauPost = 'https://x.com/MiclauMarius/status/2126744669354889509';
 const mlcarlPost = 'https://x.com/mlcarldev/status/2123753755279581552';
-const upgradePr = 'https://github.com/aiwonderful/yiailearning/pull/15';
 
 const settingsShot = 'mohansolo-orchestrator-settings-neon-high-hydrogen-high.jpg';
 const checklistShot = 'exm7777-50h-checklist.jpg';
@@ -194,7 +193,7 @@ export default function AntigravityNeonOrchestratorQuotaPage() {
           <section className={styles.section} id="orchestrator">
             <h2>先弄清 Orchestrator 是什么</h2>
             <p>
-              如果还没跟上 11 月 24 日前后那一轮 Hydrogen、Carbon 和清单功能的更新，先看站内这篇：<Link href={upgradePath}>Antigravity 模型升级与清单功能</Link>（对应仓库 <Out href={upgradePr}>PR #15</Out>，合并后可点）。本文只补怎么搭配、怎么省额度，不再重讲模型谱系。
+              如果还没跟上 11 月 24 日前后那一轮 Hydrogen、Carbon 和清单功能的更新，先看站内这篇：<Link href={upgradePath}>Antigravity 模型升级与清单功能</Link>。本文只补怎么搭配、怎么省额度，不再重讲模型谱系。
             </p>
             <p>
               根据官方文档 <Out href={modelsUrl}>Choose a model</Out>，Orchestrator 不是“看一眼你的提示词，然后整段任务丢给某一个模型”的路由器。它是在<strong>同一段对话里</strong>让两个模型来回交接：
@@ -550,7 +549,7 @@ agy -p "Add input validation to the signup form and run the tests." --model "Orc
             </p>
             <h3>坑 7：把 Hydrogen、Carbon 的入门说明在本文再写一遍</h3>
             <p>
-              氢模型、Carbon 以及 11 月 24 日清单功能的背景，见 <Link href={upgradePath}>Antigravity 模型升级与清单功能</Link>。那篇路由是 <code>{upgradePath}</code>，对应尚未合并的 PR #15，合并后这条站内链接才能打开。
+              氢模型、Carbon 以及 11 月 24 日清单功能的背景，见 <Link href={upgradePath}>Antigravity 模型升级与清单功能</Link>。
             </p>
           </section>
 
@@ -658,7 +657,6 @@ agy -p "Add input validation to the signup form and run the tests." --model "Orc
               <li>官方演示视频中 Orchestrator 显示 Extra High，与 v2.35.0 默认 High 及负责人截图不一致。原因可能是录制时的选择、会话覆盖或素材早于默认调整，本文未向官方确认。</li>
               <li>按 2026-11-29 的官方文档，不能通过 <code>/effort</code> 调整 CLI 里 Orchestrator 的思考档。是否有其他隐藏配置，未核实。</li>
               <li>“Respect .gitignore”“lazy MCP loading”等开关的准确路径，以读者客户端版本为准。文档 Settings 页提到了 Respect .gitignore，但各版本菜单文案可能不同。</li>
-              <li>PR #15 在本文撰写时仍未合并，<code>{upgradePath}</code> 在线上不一定已经可访问。</li>
             </ul>
           </section>
         </article>
