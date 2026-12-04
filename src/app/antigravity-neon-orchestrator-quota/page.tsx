@@ -599,7 +599,7 @@ agy -p "Add input validation to the signup form and run the tests." --model "Orc
               若只用一句话记住这篇：在 Antigravity 的 Orchestrator Settings 里，先把规划交给 Gemini 4 Neon、把执行交给 Gemini 4 Hydrogen，思考档位从 Neon High + Hydrogen High 起，再按任务往下减，而不是全程 Neon Extra High。工作流上，把主对话写瘦、规则写短、并行任务丢进 worktree 和子 Agent，需求不清时先 <code>/grill-me</code>（必要时加上 <code>/plan</code>）。@EXM7777 的 50 小时清单适合当对照表，其中“通宵就能做任何事”和“只留全局 AGENTS.md、关掉 90% Skill、完全跳过 plan”这几条，建议当成个人偏好，而不是标准流程。
             </p>
             <p>
-              氢模型、Carbon 以及 11 月 24 日清单功能的背景，见 <Link href={upgradePath}>Antigravity 模型升级与清单功能</Link>。
+              氢模型、Carbon 以及 11 月 24 日清单功能的背景，见 <Link href={upgradePath}>Antigravity 模型升级与清单功能</Link>。把资料批量放进 Gemini Notebook 的接法，见 <Link href="/notebooklm-api-mcp-codex-antigravity">NotebookLM API 和 MCP 教程</Link>。官方 MCP 目前不能向笔记本提问。
             </p>
           </section>
 

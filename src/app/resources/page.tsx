@@ -56,6 +56,13 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <Link href="/notebooklm-api-mcp-codex-antigravity" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新教程 · NotebookLM</span><span>官方 MCP / Codex / Antigravity</span></div>
+        <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">让 Codex、Antigravity 自动把资料塞进笔记本。</h2>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">Google 把 NotebookLM 改名 Gemini Notebook，并开放 API 和官方 MCP。本文实测了 7 个工具。官方 MCP 现在不能向笔记本提问。登录后的步骤按文档转述，未实测的都标了出来。材料核对于 2026-12-01。</p>
+        <span className="mt-6 inline-block border-b border-[#d6b47b] pb-1 text-base text-[#e9bf78]">阅读 NotebookLM API 和 MCP 教程 →</span>
+      </Link>
+
       <Link href="/antigravity-neon-orchestrator-quota" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新教程 · Antigravity</span><span>Neon High / Hydrogen High / 50 小时清单</span></div>
         <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">先把规划交给 Neon，把执行交给 Hydrogen。</h2>

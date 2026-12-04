@@ -430,7 +430,7 @@ export default function AntigravityModelUpgradePage() {
               </li>
             </ul>
             <p>
-              同一套 Antigravity 更新里，怎么把规划交给 Neon、执行交给 Hydrogen，见 <Link href="/antigravity-neon-orchestrator-quota">Orchestrator 模型搭配与 50 小时清单</Link>。另外两篇实测教程是 <Link href="/ui-ux-pro-max-skill-tutorial">UI UX Pro Max</Link> 和 <Link href="/scroll-world-landing-page-tutorial">Scroll-World 落地页拆解</Link>，讲的是营销页和滚动叙事，和这次的模型档位、进度清单不是同一件事。
+              同一套 Antigravity 更新里，怎么把规划交给 Neon、执行交给 Hydrogen，见 <Link href="/antigravity-neon-orchestrator-quota">Orchestrator 模型搭配与 50 小时清单</Link>。把网页和文档批量放进 Gemini Notebook，见 <Link href="/notebooklm-api-mcp-codex-antigravity">NotebookLM API 和 MCP 教程</Link>。官方 MCP 目前不能向笔记本提问。另外两篇实测教程是 <Link href="/ui-ux-pro-max-skill-tutorial">UI UX Pro Max</Link> 和 <Link href="/scroll-world-landing-page-tutorial">Scroll-World 落地页拆解</Link>，讲的是营销页和滚动叙事，和这次的模型档位、进度清单不是同一件事。
             </p>
           </section>
 
