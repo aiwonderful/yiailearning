@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { defaultOgImage } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: '没有找到这个页面',
@@ -16,7 +17,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: '没有找到这个页面',
     description: '这个地址没有对应的内容。可以回到首页，或从文章库继续看。',
+    images: [defaultOgImage],
   },
+  twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
 };
 
 export default function NotFound() {

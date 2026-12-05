@@ -5,6 +5,7 @@ import AiMoneyPageView from '@/components/AiMoneyPageView';
 import ExperienceCardQR from '@/components/ExperienceCardQR';
 import CaseAuthor from '@/components/CaseAuthor';
 import { getAiMoneyCaseBySlug, getAiMoneyTopicLabel, getPublishedAiMoneyCases, formatAiMoneyDate } from '@/data/ai-money';
+import { defaultOgImage } from '@/lib/config';
 
 type CasePageProps = { params: { slug: string } };
 
@@ -19,7 +20,8 @@ export function generateMetadata({ params }: CasePageProps): Metadata {
     title: item.title,
     description: item.summary,
     alternates: { canonical: `/ai-money/${item.slug}` },
-    openGraph: { url: `/ai-money/${item.slug}` },
+    openGraph: { url: `/ai-money/${item.slug}`, images: [defaultOgImage] },
+    twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
   };
 }
 

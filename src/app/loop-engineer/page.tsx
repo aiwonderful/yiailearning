@@ -10,7 +10,7 @@ import rehypePrism from 'rehype-prism-plus';
 import Breadcrumb from '@/components/Breadcrumb';
 import WeChatSubscribeCard from '@/components/WeChatSubscribeCard';
 import ShengcaiInviteCard from '@/components/ShengcaiInviteCard';
-import { siteConfig } from '@/lib/config';
+import { defaultOgImage, siteConfig } from '@/lib/config';
 
 type Heading = {
   id: string;
@@ -49,7 +49,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: `${siteConfig.url}/loop-engineer`,
+    images: [defaultOgImage],
   },
+  twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
 };
 
 function normalizeMarkdown(markdown: string) {

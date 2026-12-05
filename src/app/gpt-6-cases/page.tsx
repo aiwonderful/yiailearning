@@ -5,6 +5,7 @@ import Casebook from './casebook';
 import FurtherReading from '@/components/FurtherReading';
 import ShengcaiInviteCard from '@/components/ShengcaiInviteCard';
 import styles from './casebook.module.css';
+import { defaultOgImage } from '@/lib/config';
 
 const title = 'GPT-6 案例集：20 个真实案例与 10 条最佳实践';
 const description = '从网页、3D 与视频，到音乐、办公和机器人：逐例整理 GPT-6 Astra 的输入、工作流、成果与原始来源，提炼可迁移的实践方法。';
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: 'https://yilearnai.com/gpt-6-cases' },
-  openGraph: { title, description, url: 'https://yilearnai.com/gpt-6-cases', type: 'article', publishedTime: '2026-09-11', modifiedTime: '2026-09-11' },
-  twitter: { title, description },
+  openGraph: { title, description, url: 'https://yilearnai.com/gpt-6-cases', type: 'article', publishedTime: '2026-09-11', modifiedTime: '2026-09-11', images: [defaultOgImage] },
+  twitter: { card: 'summary_large_image', title, description, images: [defaultOgImage.url] },
 };
 
 export default function GPT6CasesPage() {

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getAllPosts } from '../lib/posts';
 import PostCard from '../components/PostCard';
-import { siteConfig } from '../lib/config';
+import { defaultOgImage, siteConfig } from '../lib/config';
 
 const homeTitle = '小亦的 AI 学习实验室：AI 工具与学习路线';
 const homeDescription = '小亦记录 AI 工具、Vibe Coding、Loop Engineering，以及从认识工具到做出作品的学习路线。';
@@ -16,7 +16,9 @@ export const metadata: Metadata = {
     title: homeTitle,
     description: homeDescription,
     url: siteConfig.url,
+    images: [defaultOgImage],
   },
+  twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
 };
 
 const focusAreas = [
@@ -207,7 +209,7 @@ export default async function HomePage() {
                     Xiaoyi Desk
                   </div>
                   <h2 className="mt-3 max-w-sm font-serif text-3xl font-black leading-tight text-[#20242A]">
-                    今天把一个课题整理成可以继续推进的材料。
+                    今天把一个学习课题整理成可以继续推进的材料。
                   </h2>
                 </div>
                 <div className="hidden h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-[#F3A164]/35 bg-[#FFF7EB] shadow-soft sm:block">
@@ -547,6 +549,25 @@ export default async function HomePage() {
           </Link>
         </section>
       )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            name: homeTitle,
+            description: homeDescription,
+            url: siteConfig.url,
+            inLanguage: 'zh-CN',
+          },
+          {
+            '@type': 'Organization',
+            name: siteConfig.title,
+            url: siteConfig.url,
+            logo: `${siteConfig.url}/logo.png`,
+            sameAs: siteConfig.author.sameAs,
+          },
+        ],
+      }) }} />
     </div>
   );
 }

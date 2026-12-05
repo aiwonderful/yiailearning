@@ -45,7 +45,7 @@ describe('/ai-money filters', () => {
     const catalogSource = fs.readFileSync(path.join(process.cwd(), 'src/app/ai-money/AiMoneyCatalog.tsx'), 'utf8');
     expect(pageSource).not.toContain('?topic=');
     expect(catalogSource).not.toContain('?topic=');
-    expect(pageSource).toContain("canonical: `${siteConfig.url}/ai-money`");
+    expect(pageSource).toContain('canonical: topic ? `${siteConfig.url}/ai-money/topic/${topic}` : `${siteConfig.url}/ai-money`');
 
     const user = userEvent.setup();
     render(

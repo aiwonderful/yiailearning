@@ -34,7 +34,7 @@ export const metadata: Metadata = {
       alt: `${seedreamCases[0].title}，作者 ${seedreamCases[0].author.name}`,
     }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: [seedreamCases[0].images[0].src] },
 };
 
 export default function SeedreamCasesPage() {

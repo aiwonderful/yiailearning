@@ -61,7 +61,7 @@ export const metadata: Metadata = {
       alt: 'Varun Mohan 的 Orchestrator Settings 截图：规划模型 Gemini 4 Neon High，执行模型 Gemini 4 Hydrogen High',
     }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: [`${img}/${settingsShot}`] },
 };
 
 function Out({ href, children }: { href: string; children: ReactNode }) {

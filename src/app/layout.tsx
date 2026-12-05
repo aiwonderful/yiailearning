@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { FaGithub, FaXTwitter, FaYoutube } from 'react-icons/fa6';
-import { siteConfig } from '../lib/config';
+import { defaultOgImage, siteConfig } from '../lib/config';
 import { fontClasses } from '../lib/fonts';
 import ThemeToggle from '../components/ThemeToggle';
 import CustomCursorManager from '../components/CustomCursorManager';
@@ -37,16 +37,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'zh_CN',
     siteName: siteConfig.title,
-    images: [{
-      url: siteConfig.logo.url,
-      width: 1200,
-      height: 630,
-      alt: siteConfig.title,
-    }],
+    images: [defaultOgImage],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [siteConfig.logo.url],
+    images: [defaultOgImage.url],
     creator: siteConfig.social.twitterHandle,
   },
   robots: {
@@ -163,6 +158,11 @@ export default function RootLayout({
               </div>
             </div>
             <div className="border-t border-subtle dark:border-white/10 pt-8 text-center">
+              <nav aria-label="站点说明" className="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
+                <Link href="/about" className="text-secondary hover:text-primary">关于</Link>
+                <Link href="/contact" className="text-secondary hover:text-primary">联系</Link>
+                <Link href="/privacy" className="text-secondary hover:text-primary">隐私政策</Link>
+              </nav>
               <p className="text-xs text-secondary">
                 {siteConfig.copyright}
               </p>

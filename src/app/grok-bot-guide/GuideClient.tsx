@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import guide from '@/data/grok-bot-study-guide.json';
 import styles from './guide.module.css';
+import { grokSectionForChapter } from './sections';
 
 type StudyState = {
   completed: string[];
@@ -16,11 +17,31 @@ type StudyState = {
 const storageKey = 'grok-bot-study-v1';
 const emptyState = (): StudyState => ({ completed: [], notes: {}, answers: {}, best: 0, attempts: 0, last: null });
 const chapterIds = new Set(guide.chapters.map((chapter) => chapter.id));
-const introMarkup = { __html: guide.intro };
-const quizMarkup = { __html: guide.quizHtml };
-const chapterMarkup = Object.fromEntries(guide.chapters.map((chapter) => [chapter.id, { __html: chapter.html }]));
 
-export default function GuideClient() {
+function chapterHref(id: string) {
+  const section = grokSectionForChapter(id);
+  return section ? `/grok-bot-guide/${section.slug}#${id}` : `#${id}`;
+}
+
+function linkChapters(html: string) {
+  return html.replace(/href="#([a-z0-9-]+)"/g, (match, id: string) => (
+    chapterIds.has(id) ? `href="${chapterHref(id)}"` : match
+  ));
+}
+
+const introMarkup = { __html: linkChapters(guide.intro) };
+const quizMarkup = { __html: linkChapters(guide.quizHtml) };
+const chapterMarkup = Object.fromEntries(guide.chapters.map((chapter) => [chapter.id, { __html: linkChapters(chapter.html) }]));
+
+export default function GuideClient({
+  visibleIds,
+  showQuiz = true,
+  showHero = true,
+}: {
+  visibleIds?: string[];
+  showQuiz?: boolean;
+  showHero?: boolean;
+}) {
   const [state, setState] = useState<StudyState>(emptyState);
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('');
@@ -77,6 +98,9 @@ export default function GuideClient() {
     setStatus('已保存在当前浏览器');
   };
 
+  const visibleChapters = visibleIds
+    ? guide.chapters.filter((chapter) => visibleIds.includes(chapter.id))
+    : guide.chapters;
   const nextChapter = guide.chapters.find((chapter) => !state.completed.includes(chapter.id));
   const noteCount = Object.values(state.notes).filter((note) => typeof note === 'string' && note.trim()).length;
   const percent = Math.round((state.completed.length / guide.chapters.length) * 100);
@@ -121,27 +145,36 @@ export default function GuideClient() {
         <aside className={styles.sidebar} aria-label="章节目录">
           <div className={styles.sidebarTitle}>GROK BOT / 学习手册</div>
           <nav>
-            {guide.chapters.map((chapter) => (
-              <a key={chapter.id} className={state.completed.includes(chapter.id) ? styles.done : ''} href={`#${chapter.id}`}>
-                <span aria-hidden="true">{state.completed.includes(chapter.id) ? '✓' : '○'}</span> {chapter.title}
-              </a>
-            ))}
-            <a href="#quiz">○ 知识检查</a>
+            {guide.chapters.map((chapter) => {
+              const onThisPage = Boolean(visibleIds?.includes(chapter.id));
+              const href = onThisPage ? `#${chapter.id}` : chapterHref(chapter.id);
+              return (
+                <a key={chapter.id} className={state.completed.includes(chapter.id) ? styles.done : ''} href={href}>
+                  <span aria-hidden="true">{state.completed.includes(chapter.id) ? '✓' : '○'}</span> {chapter.title}
+                </a>
+              );
+            })}
+            <a href={showQuiz ? '#quiz' : '/grok-bot-guide/faq#quiz'}>○ 知识检查</a>
           </nav>
         </aside>
 
         <div className={styles.content}>
-          <header className={styles.hero}>
-            <div className={styles.eyebrow}>DEEP STUDY GUIDE · 修订 2026.10.19</div>
-            <h1>Grok Bot 怎么用：创建、配置，再写清指令</h1>
-            <div className={styles.intro} dangerouslySetInnerHTML={introMarkup} />
-          </header>
+          {showHero ? (
+            <header className={styles.hero}>
+              <div className={styles.eyebrow}>DEEP STUDY GUIDE · 修订 2026.10.19</div>
+              <h1>Grok Bot 教程：怎么创建、配置和写指令</h1>
+              <p className="mb-4 text-base leading-8 text-secondary">
+                这是一份 Grok Bot 教程。完整词先落在这里：按创建、配置、写指令读，案例和练习都留在原来的章节里，没有另写一套功能。
+              </p>
+              <div className={styles.intro} dangerouslySetInnerHTML={introMarkup} />
+            </header>
+          ) : null}
 
           <div className={styles.dashboard}>
             <strong>你的学习工作台</strong>
             <p>{percent}% 完成 · {state.completed.length}/{guide.chapters.length} 章 · {noteCount} 条笔记 · 最佳 {state.best}/{guide.quiz.length} · {state.attempts} 次测验</p>
             <progress max="100" value={state.completed.length / guide.chapters.length * 100} aria-label="章节完成进度" />
-            <a className={styles.continue} href={nextChapter ? `#${nextChapter.id}` : '#quiz'}>
+            <a className={styles.continue} href={nextChapter ? (visibleIds?.includes(nextChapter.id) ? `#${nextChapter.id}` : chapterHref(nextChapter.id)) : (showQuiz ? '#quiz' : '/grok-bot-guide/faq#quiz')}>
               {nextChapter ? `继续学习：${nextChapter.title}` : '全部已读，前往知识检查'} →
             </a>
             <div className={styles.actions}>
@@ -164,7 +197,7 @@ export default function GuideClient() {
             </section>
           )}
 
-          {guide.chapters.map((chapter) => (
+          {visibleChapters.map((chapter) => (
             <section className={styles.chapter} id={chapter.id} key={chapter.id}>
               <div className={styles.chapterHead}>
                 <h2>{chapter.title}</h2>
@@ -187,7 +220,7 @@ export default function GuideClient() {
             </section>
           ))}
 
-          <section className={styles.chapter} id="quiz">
+          {showQuiz ? <section className={styles.chapter} id="quiz">
             <h2>情景测验 · 检查你的判断</h2>
             <div
               className={styles.chapterBody}
@@ -213,7 +246,7 @@ export default function GuideClient() {
                 ))}
               </div>
             )}
-          </section>
+          </section> : null}
           <p className={styles.footerNote}>资料核验日期：2026-10-19。进度用于辅助学习，掌握程度以实践证据为准。</p>
         </div>
       </div>

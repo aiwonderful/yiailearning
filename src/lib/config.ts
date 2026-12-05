@@ -14,6 +14,13 @@ const wechatDescription =
   '分享 AI 工具实践、学习心得与开发经验，与你一起探索 AI 学习之路。';
 
 // Site configuration
+export const defaultOgImage = {
+  url: '/og/default.png',
+  width: 1200,
+  height: 630,
+  alt: '小亦的 AI 学习实验室',
+};
+
 export const siteConfig = {
   // Basic site info
   title: '小亦的 AI 学习实验室',

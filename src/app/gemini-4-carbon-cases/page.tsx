@@ -37,7 +37,7 @@ export const metadata: Metadata = {
       alt: `${geminiCases[0].title}，作者 ${geminiCases[0].author.name}`,
     }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: [geminiCases[0].images[0].src] },
 };
 
 export default function GeminiCasesPage() {

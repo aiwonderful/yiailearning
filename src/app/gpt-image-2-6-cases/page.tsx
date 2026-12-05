@@ -36,7 +36,7 @@ export const metadata: Metadata = {
       alt: `${gptImageCases[0].title}，作者 ${gptImageCases[0].author.name}`,
     }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: [gptImageCases[0].images[0].src] },
 };
 
 export default function GptImageCasesPage() {
@@ -91,6 +91,16 @@ export default function GptImageCasesPage() {
           <a href={gptImageCollection.official_launch_post} target="_blank" rel="noopener noreferrer">官方发布帖 ↗</a>
         </p>
       </aside>
+      <section className={styles.evidenceNote} aria-labelledby="gpt-image-versions">
+        <h2 id="gpt-image-versions">GPT Image 2.5 和 2.6</h2>
+        <p>
+          本合集只收 GPT Image 2.6 的案例，不是 2.5 的作品集。OpenAI 在 2026-09-08 发布的 ChatGPT Images 2.5 页面写明：细节更清楚、编辑更精确，相对 Images 2.0 延迟最多降低约 50%，面向 ChatGPT、Work 和 Codex 用户；API 型号为 gpt-image-2.5-flare（偏速度）和 gpt-image-2.5-sunburst（偏精度，更慢）。2026-11-04 发布的 Images 2.6 页面写明：可在 ChatGPT、Codex 和 API 的各订阅档使用，出图比此前快约 50%，Flare 低画质下最快约 6 秒，并有原生 GIF、可保存参考图、API 侧 SVG、标注编辑和 complexity 参数，型号为 gpt-image-2.6-flare 与 gpt-image-2.6-sunburst。两页没有给出可以逐项对照的完整差异表，这里不补写未出现的对比。
+          {' '}
+          <a href="https://openai.com/index/introducing-chatgpt-images-2-5/" target="_blank" rel="noopener noreferrer">Images 2.5 发布说明</a>
+          {' · '}
+          <a href={gptImageCollection.official_page} target="_blank" rel="noopener noreferrer">Images 2.6 发布说明</a>
+        </p>
+      </section>
       <Gallery cards={getGptImageGalleryCards()} categories={getGptImageCategoryCounts()} />
       <FurtherReading links={[
         { href: '/roadmap', title: '学习路线图', note: '阶段一先分清图像工具和写代码，再决定往哪边练。' },

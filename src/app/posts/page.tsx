@@ -4,7 +4,7 @@ import { getAllPosts } from '../../lib/posts';
 import SearchablePosts from './SearchablePosts';
 import PageTitle from '../../components/PageTitle';
 import React from 'react';
-import { siteConfig } from '@/lib/config';
+import { defaultOgImage, siteConfig } from '@/lib/config';
 
 const title = 'AI 学习文章';
 const description = '已经整理好的文章，包括初学工具、网站部署、Codex Sites 和时间管理，可按标题和标签筛选。';
@@ -17,7 +17,9 @@ export const metadata: Metadata = {
     title: `${title} | ${siteConfig.title}`,
     description,
     url: `${siteConfig.url}/posts`,
+    images: [defaultOgImage],
   },
+  twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
 };
 
 type BlogIndexPageProps = {

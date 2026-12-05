@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { siteConfig } from '@/lib/config';
-import WeChatSubscribeCard from '@/components/WeChatSubscribeCard';
+import { defaultOgImage, siteConfig } from '@/lib/config';
 
 const title = '关于';
-const description = siteConfig.author.description;
+const description = 'yilearnai.com 由小亦个人运营。站点记录 AI 学习路线、AI 变现案例、Grok Bot 教程、Vibe Coding 作品集和案例图集。';
 
 export const metadata: Metadata = {
   title,
@@ -14,76 +13,63 @@ export const metadata: Metadata = {
     title: `${title} | ${siteConfig.title}`,
     description,
     url: `${siteConfig.url}/about`,
+    images: [defaultOgImage],
   },
+  twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
 };
 
+const sections = [
+  { href: '/roadmap', name: 'AI 学习路线', note: '从认识工具到独立交付的六个阶段。' },
+  { href: '/ai-money', name: 'AI 变现案例库', note: '已发布的 AI 副业复盘，可按主题查看。' },
+  { href: '/grok-bot-guide', name: 'Grok Bot 教程', note: '按创建、配置和写指令阅读的中文手册。' },
+  { href: '/vibe-coding', name: 'Vibe Coding 作品集', note: '小亦用 AI 做出并上线的网站和小程序。' },
+];
+
+const galleries = [
+  { href: '/fable-5-2-cases', name: 'Claude Fable 案例合集' },
+  { href: '/gpt-image-2-6-cases', name: 'GPT Image 2.6 案例合集' },
+  { href: '/seedream-5-5-cases', name: 'Seedream 5.5 案例合集' },
+  { href: '/gemini-4-carbon-cases', name: 'Gemini 4 Carbon 案例合集' },
+  { href: '/gpt-6-cases', name: 'GPT-6 案例集' },
+];
+
 export default function AboutPage() {
-  const sections = [
-    {
-      title: '为什么做这个站',
-      content:
-        '我想把自己在 AI 工具、Agent 工作流和网站搭建里的真实实践留下来。不是为了堆概念，而是把做过、踩过坑、能复用的方法整理清楚。',
-    },
-    {
-      title: '内容怎么来',
-      content:
-        '平时会先在飞书里记录，再同步成 markdown 文章。这样写作门槛低，后续只需要补少量摘要、标签和排版，就能发布到站点。',
-    },
-    {
-      title: '接下来会继续写什么',
-      content:
-        '重点会放在 Cursor、Vibe Coding、Agent 应用、非科班学习路线，以及适合个人创作者的轻量网站流程。',
-    },
-  ];
-
   return (
-    <div className="container-narrow space-y-12">
-      <section className="rounded-[2rem] border border-subtle/70 bg-card-light/80 p-8 shadow-soft backdrop-blur-sm dark:border-white/10 dark:bg-card-dark/80 md:p-12">
-        <div className="max-w-3xl space-y-6">
-          <div className="inline-flex rounded-full border border-accent/20 bg-accent/10 px-4 py-1 text-sm font-medium text-accent">
-            About This Site
-          </div>
-          <h1 className="text-4xl font-bold text-primary md:text-5xl">把零散经验整理成可持续更新的内容库</h1>
-          <p className="text-lg leading-8 text-secondary">
-            {siteConfig.author.description}
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/posts" className="btn btn-primary">
-              查看全部文章
-            </Link>
-            <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-              GitHub
-            </a>
-          </div>
-        </div>
-      </section>
+    <div className="container-narrow space-y-10">
+      <header className="max-w-3xl space-y-4">
+        <h1 className="font-serif text-4xl font-black text-primary md:text-5xl">关于</h1>
+        <p className="text-lg leading-8 text-secondary">
+          这个站由小亦一个人运营。小亦是中文 AI 自媒体作者，在小红书、抖音、视频号、B 站和 YouTube 发布短视频，并把学习记录和作品整理到 yilearnai.com。
+        </p>
+      </header>
 
-      <WeChatSubscribeCard />
-
-      <section className="grid gap-6 md:grid-cols-3">
-        {sections.map((section) => (
-          <article key={section.title} className="card p-6">
-            <h2 className="text-xl font-semibold text-primary">{section.title}</h2>
-            <p className="mt-4 leading-7 text-secondary">{section.content}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className="rounded-[2rem] bg-muted/50 p-8 dark:bg-muted/30 md:p-10">
-        <h2 className="text-2xl font-bold text-primary">当前内容重点</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {[
-            '用 AI 工具提升个人创作和开发效率',
-            '把飞书、Markdown、网站发布串成轻量流程',
-            '记录真实项目，而不是只写抽象概念',
-            '让非科班学习者也能快速上手并持续输出',
-          ].map((item) => (
-            <div key={item} className="card p-5 text-secondary">
-              {item}
-            </div>
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold text-primary">站点在写什么</h2>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {sections.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="card block p-5">
+                <span className="font-semibold text-primary">{item.name}</span>
+                <span className="mt-2 block leading-7 text-secondary">{item.note}</span>
+              </Link>
+            </li>
           ))}
+        </ul>
+        <div>
+          <h3 className="text-lg font-semibold text-primary">案例图集</h3>
+          <ul className="mt-3 space-y-2">
+            {galleries.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="text-primary underline decoration-primary/30 underline-offset-4">{item.name}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
+
+      <p className="leading-8 text-secondary">
+        需要联系或查看数据怎么处理，见 <Link href="/contact" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4">联系</Link> 和 <Link href="/privacy" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4">隐私政策</Link>。
+      </p>
     </div>
   );
 }
