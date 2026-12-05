@@ -2973,5 +2973,61 @@
       "做完一场分享后，哪些经历能帮助争取下一次合作？"
     ],
     "quotes": []
+  },
+  {
+    "slug": "chen-tian-geo-service-million-quarter",
+    "status": "published",
+    "title": "从 AI 培训切入 GEO，陈天团队上季度营收突破 100 万元",
+    "author": "sky陈天",
+    "topics": [
+      "service"
+    ],
+    "rank": 100,
+    "publishedAt": "2026-11-24T09:04:13+00:00",
+    "resultLabel": "发帖所述上季度营收，作者自述",
+    "results": [
+      {
+        "value": "超 100 万元",
+        "label": "发帖所述上季度营收，作者自述"
+      }
+    ],
+    "summary": "陈天从企业 AI 培训切入，后来开始为企业做生成式搜索优化。团队服务过不同行业的客户，也遇到过想追热点却找不到适用场景的品牌。做过这些项目后，陈天逐渐学会区分客户想要的效果和团队能交付的结果。发帖时，他披露上一季度营收突破一百万元。",
+    "ctaCopy": "陈天把服务不同行业时碰到的需求误判和交付难题，写进了生财精华帖。",
+    "questions": [
+      "哪些企业适合尝试生成式搜索优化？",
+      "不同客户对项目效果的期待有何差异？",
+      "服务商怎样和客户约定可验证的成果？",
+      "什么时候应该重新评估服务范围？"
+    ],
+    "quotes": [],
+    "authorAvatar": "https://search01.shengcaiyoushu.com/upload/avatar/FmV_U9EAhOmhbhoFNFwFmi5XLlwR"
+  },
+  {
+    "slug": "yanyunyi-ai-lesson-feedback-miniapp",
+    "status": "published",
+    "title": "燕云依做 AI 课后反馈小程序，几个月累计变现四位数",
+    "author": "燕云依",
+    "topics": [
+      "product"
+    ],
+    "rank": 101,
+    "publishedAt": "2026-11-12T16:40:42+00:00",
+    "resultLabel": "几个月累计变现，作者自述",
+    "results": [
+      {
+        "value": "四位数",
+        "label": "几个月累计变现，作者自述"
+      }
+    ],
+    "summary": "燕云依接触过教培，也留意过孩子上课后收到的反馈。他发现，通用模板很难说清每个学生的具体情况，于是做了一款能生成个性化反馈的 AI 小程序。开发期间，他请一线老师参与校验内容。上线后开始有用户购买和续费，几个月累计变现达到四位数。",
+    "ctaCopy": "燕云依在原帖里复盘了这个需求如何从家庭和教培场景走到产品上线，以及首批用户的使用反馈。",
+    "questions": [
+      "为什么老师需要更具体的课后反馈？",
+      "哪些信号能说明一个教培需求值得做成产品？",
+      "生成的学情内容怎样获得老师信任？",
+      "用户续费能帮开发者验证哪些判断？"
+    ],
+    "quotes": [],
+    "authorAvatar": "https://search01.shengcaiyoushu.com/upload/avatar/FlFzYgWz2l-MJJ0C67vY_hIlrRTu"
   }
 ]
