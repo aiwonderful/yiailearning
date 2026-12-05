@@ -39,7 +39,7 @@ export const metadata: Metadata = {
       alt: 'LensBoard 跟设计系统之后的桌面首屏：浅底、Calistoga 标题、橙色按钮',
     }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: [`${img}/with-desktop-1280x800.png`] },
 };
 
 function Out({ href, children }: { href: string; children: React.ReactNode }) {

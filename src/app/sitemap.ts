@@ -5,6 +5,8 @@ import { fableCases } from '../lib/fable-cases';
 import { gptImageCases } from '../lib/gpt-image-cases';
 import { geminiCases } from '../lib/gemini-cases';
 import { seedreamCases } from '../lib/seedream-cases';
+import { grokSections } from './grok-bot-guide/sections';
+import { aiMoneyTopicOptions } from '../data/ai-money';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllPosts();
@@ -143,6 +145,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
+    {
+      url: `${siteConfig.url}/en/best-vibe-coding-tools`,
+      lastModified: new Date('2026-12-05'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    ...grokSections.map((section) => ({
+      url: `${siteConfig.url}/grok-bot-guide/${section.slug}`,
+      lastModified: new Date('2026-10-19'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    ...aiMoneyTopicOptions.map((topic) => ({
+      url: `${siteConfig.url}/ai-money/topic/${topic.value}`,
+      lastModified: new Date('2026-12-05'),
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    })),
   ];
 
   const fableCaseUrls = fableCases.map((item) => ({

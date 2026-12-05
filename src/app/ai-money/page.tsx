@@ -5,20 +5,29 @@ import ShengcaiInviteCard from '@/components/ShengcaiInviteCard';
 import AiMoneyCatalog from './AiMoneyCatalog';
 import {
   aiMoneyTopicOptions,
+  getAiMoneyTopicLabel,
   getPublishedAiMoneyCases,
   type AiMoneyTopic,
 } from '@/data/ai-money';
-import { siteConfig } from '@/lib/config';
+import { defaultOgImage, siteConfig } from '@/lib/config';
 
 const title = 'AI变现榜单：AI 副业案例';
 const description = '按内容与流量、工具与服务、知识产品、自动化和出海整理 AI 变现复盘。同一篇可以有多个标签，篇数按不重复案例计。';
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: `${siteConfig.url}/ai-money` },
-  openGraph: { title, description, url: `${siteConfig.url}/ai-money` },
-};
+export function generateMetadata({ searchParams }: AiMoneyPageProps): Metadata {
+  const topic = aiMoneyTopicOptions.some((item) => item.value === searchParams?.topic)
+    ? searchParams?.topic
+    : undefined;
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: topic ? `${siteConfig.url}/ai-money/topic/${topic}` : `${siteConfig.url}/ai-money`,
+    },
+    openGraph: { title, description, url: `${siteConfig.url}/ai-money`, images: [defaultOgImage] },
+    twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
+  };
+}
 
 type AiMoneyPageProps = {
   searchParams?: { topic?: string };
@@ -57,37 +66,58 @@ export default function AiMoneyPage({ searchParams }: AiMoneyPageProps) {
         <p className="mt-3 max-w-3xl leading-7 text-[#53665C]">
           共 {cases.length} 篇案例，支持按标签查看；部分案例属于多个标签。
         </p>
-        <nav aria-label="按主题浏览" className="mt-4 flex flex-wrap gap-2">
-          {topicOptions.map((topic) => (
-            <a key={topic.value} href={`#topic-${topic.value}`} className="rounded-full bg-[#EAF2EF] px-4 py-2 text-sm font-semibold text-[#356158]">
-              {topic.label}
-            </a>
-          ))}
-        </nav>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <nav aria-label="按主题浏览" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {topicOptions.map((topic) => {
-            const grouped = cases.filter((item) => item.topics.includes(topic.value));
+            const count = cases.filter((item) => item.topics.includes(topic.value)).length;
             return (
-              <section key={topic.value} id={`topic-${topic.value}`} className="scroll-mt-28">
-                <h3 className="text-lg font-bold text-[#163832]">{topic.label}</h3>
-                <p className="mt-1 text-sm text-[#53665C]">{grouped.length} 篇带有这个标签</p>
-                <ul className="mt-3 space-y-2">
-                  {grouped.map((item) => (
-                    <li key={item.slug}>
-                      <Link href={`/ai-money/${item.slug}`} className="text-sm font-semibold leading-6 text-[#067C6A] hover:underline">
-                        {item.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <Link key={topic.value} href={`/ai-money/topic/${topic.value}`} className="rounded-2xl border border-[#DCE4DD] bg-[#F8FCFA] p-4">
+                <span className="block font-bold text-[#163832]">{topic.label}</span>
+                <span className="mt-1 block text-sm text-[#53665C]">{count} 篇带有这个标签</span>
+              </Link>
             );
           })}
-        </div>
+        </nav>
       </section>
 
-      <AiMoneyCatalog cases={cases} topicOptions={topicOptions} initialTopic={selectedTopic} />
+      {selectedTopic ? (
+        <AiMoneyCatalog
+          cases={cases.filter((item) => item.topics.includes(selectedTopic))}
+          topicOptions={topicOptions.filter((topic) => topic.value === selectedTopic)}
+          initialTopic={selectedTopic}
+        />
+      ) : (
+        <section aria-label="全部案例">
+          <h2 className="font-serif text-2xl font-black text-[#20242A]">全部案例</h2>
+          <ul className="mt-4 columns-1 gap-x-8 md:columns-2">
+            {cases.map((item) => (
+              <li key={item.slug} className="mb-2">
+                <Link href={`/ai-money/${item.slug}`} className="text-sm font-semibold leading-6 text-[#067C6A] hover:underline">{item.title}</Link>
+                <span className="ml-2 text-xs text-[#53665C]">{item.topics.map((topic) => getAiMoneyTopicLabel(topic)).join(' / ')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
+      {!selectedTopic ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: title,
+          description,
+          url: `${siteConfig.url}/ai-money`,
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: cases.length,
+            itemListElement: cases.map((item, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: item.title,
+              url: `${siteConfig.url}/ai-money/${item.slug}`,
+            })),
+          },
+        }) }} />
+      ) : null}
       <ShengcaiInviteCard id="experience-card" />
     </div>
   );

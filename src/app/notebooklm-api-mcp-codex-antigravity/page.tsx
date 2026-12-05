@@ -96,7 +96,7 @@ export const metadata: Metadata = {
       alt: 'Google 官方文档里的 Gemini Notebook MCP 工具表：7 个工具，文件上传不在其中',
     }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: [`${img}/${cover}`] },
 };
 
 function Out({ href, children }: { href: string; children: ReactNode }) {

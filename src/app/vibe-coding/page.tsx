@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageTitle from '@/components/PageTitle';
 import ShengcaiInviteCard from '@/components/ShengcaiInviteCard';
-import { siteConfig } from '@/lib/config';
+import { defaultOgImage, siteConfig } from '@/lib/config';
 
-const title = '我的作品：AI 网站与小程序';
-const description = '小亦用 AI 做出并持续更新的作品：Seedance 2.0 视频站、两个已上架微信小程序，以及 Blade of Glorp 和 Maelstrom Rod。';
+const title = '我的作品集：AI 网站与小程序';
+const description = '这是作品集，不是工具教程。收录小亦用 AI 做出并持续更新的网站和小程序：Seedance 2.0 视频站、两个已上架微信小程序，以及 Blade of Glorp 和 Maelstrom Rod。';
 
 export const metadata: Metadata = {
   title,
@@ -15,7 +15,9 @@ export const metadata: Metadata = {
     title: `${title} | ${siteConfig.title}`,
     description,
     url: `${siteConfig.url}/vibe-coding`,
+    images: [defaultOgImage],
   },
+  twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
 };
 
 const websites = [
@@ -94,7 +96,7 @@ export default function VibeCodingPage() {
           <div className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#9C563F]">
             Built By Xiaoyi
           </div>
-          <PageTitle className="text-[#20242A]">我的作品：用 AI 做出的网站和小程序</PageTitle>
+          <PageTitle className="text-[#20242A]">我的作品集：用 AI 做出的网站和小程序</PageTitle>
           <p className="-mt-4 text-lg leading-8 text-secondary">
             这里放我用 AI 辅助开发、部署并持续迭代的真实项目。它们不是概念展示，而是已经上线、上架或公开可访问的作品。
           </p>
@@ -297,6 +299,29 @@ export default function VibeCodingPage() {
         </div>
       </section>
 
+      <section className="rounded-[1.75rem] border border-subtle/70 bg-card-light p-7 shadow-soft dark:border-white/10 dark:bg-card-dark md:p-10">
+        <h2 className="font-serif text-3xl font-black text-text-main-light dark:text-text-main-dark">工具名单在另一页</h2>
+        <p className="mt-4 max-w-3xl leading-8 text-secondary dark:text-muted">
+          这一页只放已经做出的作品。vibe coding tools 的英文名单单独放在 Best vibe coding tools，不和作品集混在一起。
+        </p>
+        <Link href="/en/best-vibe-coding-tools" className="btn btn-primary mt-6">Best vibe coding tools</Link>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: title,
+        description,
+        url: `${siteConfig.url}/vibe-coding`,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: [...websites, ...miniPrograms, ...repos].map((item, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: 'title' in item ? item.title : item.name,
+            url: 'url' in item ? item.url : `${siteConfig.url}/vibe-coding`,
+          })),
+        },
+      }) }} />
       <ShengcaiInviteCard />
     </div>
   );

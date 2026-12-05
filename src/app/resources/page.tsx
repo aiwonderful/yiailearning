@@ -2,10 +2,10 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageTitle from '../../components/PageTitle';
-import { siteConfig } from '@/lib/config';
+import { defaultOgImage, siteConfig } from '@/lib/config';
 
 const title = 'AI 资料库：案例、教程与手册';
-const description = '案例合集、实测教程、Grok Bot 手册和 Loop Engineering 指南放在一起，方便按课题接着写成文章。';
+const description = 'AI 资料库把案例合集、实测教程、Grok Bot 手册和 Loop Engineering 指南放在一起，方便按课题接着写成文章。';
 
 export const metadata: Metadata = {
   title,
@@ -15,7 +15,9 @@ export const metadata: Metadata = {
     title: `${title} | ${siteConfig.title}`,
     description,
     url: `${siteConfig.url}/resources`,
+    images: [defaultOgImage],
   },
+  twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
 };
 
 const resourceTypes = [
@@ -192,6 +194,22 @@ export default function ResourcesPage() {
           </Link>
         </div>
       </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: title,
+        description,
+        url: `${siteConfig.url}/resources`,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: resourceTypes.map((type, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: type.title,
+            description: type.description,
+          })),
+        },
+      }) }} />
     </div>
   );
 }

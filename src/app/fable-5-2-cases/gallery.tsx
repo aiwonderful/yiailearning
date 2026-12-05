@@ -45,10 +45,10 @@ export default function Gallery({ cards, categories }: { cards: GalleryCard[]; c
               <Image
                 src={card.image.src}
                 alt=""
-                fill
+                width={card.image.width}
+                height={card.image.height}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className={styles.thumb}
-                style={{ objectFit: 'contain' }}
                 priority={index < 3}
               />
             </Link>

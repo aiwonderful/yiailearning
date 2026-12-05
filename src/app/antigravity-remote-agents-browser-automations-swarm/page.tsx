@@ -111,7 +111,7 @@ export const metadata: Metadata = {
       alt: 'Google Antigravity 官方 Remote Agents 文档配图：Google 托管的隔离云环境，可从 App、CLI 和网页开启远程会话。',
     }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: [`${img}/${cover}`] },
 };
 
 function Out({ href, children }: { href: string; children: ReactNode }) {

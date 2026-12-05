@@ -39,7 +39,7 @@ export function generateMetadata({ params }: { params: PageParams }): Metadata {
         alt: `${item.title}，作者 ${item.author.name}`,
       }],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: [image.src] },
   };
 }
 

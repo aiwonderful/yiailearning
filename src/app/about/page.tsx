@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { siteConfig } from '@/lib/config';
+import { defaultOgImage, siteConfig } from '@/lib/config';
 import WeChatSubscribeCard from '@/components/WeChatSubscribeCard';
 
 const title = '关于';
@@ -14,7 +14,9 @@ export const metadata: Metadata = {
     title: `${title} | ${siteConfig.title}`,
     description,
     url: `${siteConfig.url}/about`,
+    images: [defaultOgImage],
   },
+  twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
 };
 
 export default function AboutPage() {

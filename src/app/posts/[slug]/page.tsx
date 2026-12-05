@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { getPostSlugs, getPostBySlug } from '../../../lib/posts';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { siteConfig } from '../../../lib/config';
+import { defaultOgImage, siteConfig } from '../../../lib/config';
 import Breadcrumb from '../../../components/Breadcrumb';
 import { AuthorCard } from '../../../components/AuthorSchema';
 import WeChatSubscribeCard from '../../../components/WeChatSubscribeCard';
@@ -34,9 +34,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
         siteName: siteConfig.title,
         images: [
           {
-            url: siteConfig.logo.url,
-            width: 1200,
-            height: 630,
+            url: defaultOgImage.url,
+            width: defaultOgImage.width,
+            height: defaultOgImage.height,
             alt: post.meta.title,
           }
         ],
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
         card: 'summary_large_image',
         title: post.meta.title,
         description,
-        images: [siteConfig.logo.url],
+        images: [defaultOgImage.url],
       },
       alternates: {
         canonical: url,

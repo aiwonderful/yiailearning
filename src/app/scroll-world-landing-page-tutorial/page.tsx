@@ -47,7 +47,7 @@ export const metadata: Metadata = {
       alt: 'Meng To 的落地页在六个滚动位置的静帧',
     }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: ['/images/scroll-world/photo-landing-six-scroll-points.jpg'] },
 };
 
 const beats = [

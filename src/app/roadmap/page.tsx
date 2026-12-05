@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import PageTitle from '@/components/PageTitle';
-import { siteConfig } from '@/lib/config';
+import { defaultOgImage, siteConfig } from '@/lib/config';
 import {
   roadmapClosing,
   roadmapDescription,
@@ -26,7 +26,9 @@ export const metadata: Metadata = {
     description: roadmapDescription,
     url: `${siteConfig.url}/roadmap`,
     type: 'article',
+    images: [defaultOgImage],
   },
+  twitter: { card: 'summary_large_image', images: [defaultOgImage.url] },
 };
 
 function InlineText({ nodes }: { nodes: readonly RoadmapInline[] }) {
@@ -72,7 +74,7 @@ export default function RoadmapPage() {
 
         <div className="space-y-12 px-5 py-8 md:px-8 md:py-10">
           <section aria-labelledby="roadmap-overview">
-            <h2 id="roadmap-overview" className="text-2xl font-bold text-primary">六个阶段一览</h2>
+            <h2 id="roadmap-overview" className="text-2xl font-bold text-primary">六个阶段学习路线</h2>
             <ol className="mt-5 space-y-3">
               {roadmapStages.map((stage, index) => (
                 <li key={stage.id} className="flex gap-3 text-base leading-7 text-secondary">

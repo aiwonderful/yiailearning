@@ -49,7 +49,7 @@ export const metadata: Metadata = {
       alt: '官方账号演示中的 Progress checklist：当前步骤 Batch the ranking RPCs，已运行 2 分 38 秒',
     }],
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: { card: 'summary_large_image', title, description, images: [`${img}/official-checklist-progress-4s-1920x1080.jpg`] },
 };
 
 function Out({ href, children }: { href: string; children: React.ReactNode }) {
