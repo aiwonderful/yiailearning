@@ -56,6 +56,13 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <Link href="/antigravity-remote-agents-browser-automations-swarm" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新快讯 · Antigravity</span><span>Remote Agents / Automations / /swarm</span></div>
+        <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">远程 Agent 现在能在云里打开浏览器、定时跑任务、拉起 /swarm。</h2>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">按 2026-12-05 的官方帖和文档整理套餐、开启步骤和三个站长场景。同日 Core Web Vitals 演示来自 Chrome DevTools 插件，不能写成远程 Agent 自带功能。本站没有登录复测。</p>
+        <span className="mt-6 inline-block border-b border-[#d6b47b] pb-1 text-base text-[#e9bf78]">阅读远程 Agent 更新快讯 →</span>
+      </Link>
+
       <Link href="/notebooklm-api-mcp-codex-antigravity" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新教程 · NotebookLM</span><span>官方 MCP / Codex / Antigravity</span></div>
         <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">让 Codex、Antigravity 自动把资料塞进笔记本。</h2>
