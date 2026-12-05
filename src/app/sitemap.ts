@@ -129,9 +129,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${siteConfig.url}/about`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-05'),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
+    },
+    {
+      url: `${siteConfig.url}/contact`,
+      lastModified: new Date('2026-12-05'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    },
+    {
+      url: `${siteConfig.url}/privacy`,
+      lastModified: new Date('2026-12-05'),
+      changeFrequency: 'yearly' as const,
+      priority: 0.4,
     },
     {
       url: `${siteConfig.url}/resources`,

@@ -158,6 +158,11 @@ export default function RootLayout({
               </div>
             </div>
             <div className="border-t border-subtle dark:border-white/10 pt-8 text-center">
+              <nav aria-label="站点说明" className="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
+                <Link href="/about" className="text-secondary hover:text-primary">关于</Link>
+                <Link href="/contact" className="text-secondary hover:text-primary">联系</Link>
+                <Link href="/privacy" className="text-secondary hover:text-primary">隐私政策</Link>
+              </nav>
               <p className="text-xs text-secondary">
                 {siteConfig.copyright}
               </p>
