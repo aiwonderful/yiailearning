@@ -712,6 +712,7 @@ export default function AntigravityRemoteAgentsPage() {
             <ul>
               <li><Link href={upgradePath}>Antigravity 模型升级清单</Link></li>
               <li><Link href={quotaPath}>Antigravity + Gemini 4 Neon 省额度用法</Link></li>
+              <li><Link href="/qwen4-35b-a3b-local-mac-api-guide">Qwen4-35B-A3B 开源上手：Mac 本地和 API</Link></li>
             </ul>
           </section>
 
