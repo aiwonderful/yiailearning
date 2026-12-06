@@ -2,6 +2,8 @@
 export interface PostMeta {
   title: string;
   date: string;
+  updatedAt?: string;
+  lastVerified?: string;
   tags?: string[];
   excerpt?: string;
   summary?: string; // 兼容旧的summary字段

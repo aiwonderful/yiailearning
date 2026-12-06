@@ -3,6 +3,9 @@ export const roadmapH1 = 'AI 学习路线图：六个阶段，从零基础到能
 export const roadmapDescription =
   '零基础学 AI 的完整路线图：六个阶段从认识工具地图、建立工作流、用 AI 写代码做页面，到部署上线、读案例复现、变现输出。每阶段写明学什么、动手做什么、怎么算学会、要多久。';
 
+export const roadmapPublishedAt = '2026-11-17';
+export const roadmapUpdatedAt = '2026-12-04';
+
 export type RoadmapInline =
   | { kind: 'text'; text: string }
   | { kind: 'strong'; text: string }
