@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
+import { getHomepageStats } from '../lib/published-content';
 import { getAllPosts } from '../lib/posts';
 import PostCard from '../components/PostCard';
 import { defaultOgImage, siteConfig } from '../lib/config';
@@ -110,7 +111,7 @@ export default async function HomePage() {
   const allPosts = await getAllPosts();
   const featuredPost = allPosts[0];
   const recentPosts = allPosts.slice(0, 3);
-  const tagCount = new Set(allPosts.flatMap((post) => post.meta.tags || [])).size;
+  const stats = getHomepageStats(allPosts);
 
   return (
     <div className="space-y-24">
@@ -178,22 +179,15 @@ export default async function HomePage() {
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-[#6E7F91]/15 bg-[#6E7F91]/8 p-4">
                 <div className="text-sm text-[#59616B]">已发布内容</div>
-                <div className="mt-2 text-3xl font-black text-[#3F566E]">{allPosts.length}</div>
+                <div className="mt-2 text-3xl font-black text-[#3F566E]">{stats.publishedCount}</div>
               </div>
               <div className="rounded-xl border border-[#7D8F81]/20 bg-[#7D8F81]/10 p-4">
                 <div className="text-sm text-[#59616B]">覆盖标签</div>
-                <div className="mt-2 text-3xl font-black text-[#20242A]">{tagCount}</div>
+                <div className="mt-2 text-3xl font-black text-[#20242A]">{stats.tagCount}</div>
               </div>
               <div className="rounded-xl border border-[#C26A4A]/15 bg-[#C26A4A]/8 p-4">
                 <div className="text-sm text-[#59616B]">最近更新</div>
-                <div className="mt-2 text-lg font-bold text-[#9C563F]">
-                  {featuredPost
-                    ? new Date(featuredPost.meta.date).toLocaleDateString('zh-CN', {
-                        month: 'long',
-                        day: 'numeric',
-                      })
-                    : '暂无'}
-                </div>
+                <div className="mt-2 text-lg font-bold text-[#9C563F]">{stats.latestUpdateLabel}</div>
               </div>
             </div>
           </div>

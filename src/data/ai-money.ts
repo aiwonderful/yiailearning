@@ -1,5 +1,8 @@
 import recentCases from './ai-money-recent.json';
 
+// Bump when a case is published or the catalog copy changes. Homepage「最近更新」reads this.
+export const aiMoneyCatalogUpdatedAt = '2026-12-06';
+
 export const aiMoneyTopicOptions = [
   { value: 'content', label: 'AI内容与流量' },
   { value: 'service', label: 'AI工具与服务' },
