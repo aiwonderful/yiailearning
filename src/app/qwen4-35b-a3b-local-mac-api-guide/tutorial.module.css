@@ -295,6 +295,14 @@
   min-width: 760px;
 }
 
+.ggufRepos {
+  min-width: 960px;
+}
+
+.ggufSizes {
+  min-width: 680px;
+}
+
 .tableWrap th,
 .tableWrap td {
   text-align: left;

@@ -61,7 +61,7 @@ export default function ResourcesPage() {
       <Link href="/qwen4-35b-a3b-local-mac-api-guide" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新快讯 · Qwen</span><span>Qwen4-35B-A3B / 本地 / API</span></div>
         <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">Qwen4-35B-A3B 开源了：3B 激活、100 万上下文，Mac 能跑，API 也很便宜。</h2>
-        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">按官方模型卡和官方 X 帖整理规格与官方榜单，给出 API 和 Mac 本地运行步骤，附 7 条带作者和链接的实测，以及它在难编程上的短板。本站没有自己复测。</p>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">按官方模型卡和官方 X 帖整理规格与官方榜单，给出 API 和 Mac 本地运行步骤，并整理了 GGUF 仓库、量化体积和 llama.cpp / Ollama / LM Studio 的跑法，附 7 条带作者和链接的实测，以及它在难编程上的短板。本站没有自己复测。</p>
         <span className="mt-6 inline-block border-b border-[#d6b47b] pb-1 text-base text-[#e9bf78]">阅读 Qwen4-35B-A3B 上手快讯 →</span>
       </Link>
 

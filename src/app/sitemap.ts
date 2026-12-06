@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticUrls = [
     {
       url: `${siteConfig.url}/qwen4-35b-a3b-local-mac-api-guide`,
-      lastModified: new Date('2026-12-05'),
+      lastModified: new Date('2026-12-06'),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
