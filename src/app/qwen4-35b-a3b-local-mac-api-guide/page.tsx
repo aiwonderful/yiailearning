@@ -6,9 +6,9 @@ import { siteConfig } from '@/lib/config';
 import styles from './tutorial.module.css';
 
 const pageTitle = 'Qwen4-35B-A3B 开源上手：3B 激活、100 万上下文，Mac 本地和 API 怎么用';
-const title = 'Qwen4-35B-A3B 怎么用？Apache 2.0 开源、100 万上下文，Mac 本地运行与 API 价格实操';
+const title = 'Qwen4-35B-A3B 怎么用？Apache 2.0 开源、GGUF 本地部署、Mac 与 API 实操';
 const description =
-  '阿里 Qwen 团队 2026-12-04 开源 Qwen4-35B-A3B：350 亿主参数、约 30 亿激活、原生 100 万上下文、Apache 2.0。本文整理官方规格和官方榜单（标明出处），给出 API 和 Mac 本地运行的步骤，并附 7 条带作者和链接的真实实测，以及它不擅长的地方。';
+  '阿里 Qwen 团队 2026-12-04 开源 Qwen4-35B-A3B。本文整理官方规格和榜单，给出 API 与 Mac 本地步骤，并增补 GGUF 仓库、量化体积、llama.cpp / Ollama / LM Studio 命令和上下文限制。体积按仓库文件字节核对；本站没有下载复测。';
 const pagePath = '/qwen4-35b-a3b-local-mac-api-guide';
 const pageUrl = `${siteConfig.url}${pagePath}`;
 const img = '/images/qwen4-35b-a3b-local-mac-api-guide';
@@ -25,6 +25,15 @@ const devsPost = 'https://x.com/QwenDevs/status/2128676358192857276';
 const ollamaUrl = 'https://ollama.com/library/qwen4';
 const unslothUrl = 'https://unsloth.ai/docs/models/qwen4';
 const ggufUrl = 'https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF';
+const unslothGgufUrl = 'https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF';
+const bartowskiGgufUrl = 'https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF';
+const bartowskiQ4Url = 'https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/blob/main/Qwen4-35B-A3B-Q4_K_M.gguf';
+const lmstudioGgufUrl = 'https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF';
+const hfLmstudioDocsUrl = 'https://huggingface.co/docs/hub/lmstudio';
+const lmstudioDownloadDocsUrl = 'https://lmstudio.ai/docs/app/basics/download-model';
+const lmstudioAppUrl = 'https://lmstudio.ai/download';
+const llamaPrUrl = 'https://github.com/ggml-org/llama.cpp/pull/33626';
+const engramReadmeUrl = 'https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/engram/README.md';
 const aaUrl = 'https://artificialanalysis.ai/models/qwen4-35b-a3b';
 const plotlyUrl = 'https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/';
 const metarixUrl = 'https://metarix.io/qwen4-35b-a3b-benchmarks';
@@ -70,6 +79,22 @@ const ollamaCmd = `ollama run qwen4`;
 
 const llamaServe = `llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K`;
 
+const llamaQ4Serve = `# ggml-org，当前仓库里有的 4-bit（3 个分片会自动拉齐）
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M`;
+
+const llamaMtp2 = `llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 2`;
+
+const bartowskiServe = `curl -LsSf https://llama.app/install.sh | sh
+llama-server -hf bartowski/Qwen4-35B-A3B-GGUF:Q4_K_M`;
+
+const unslothCtxCmd = `./llama.cpp/llama-server \\
+    -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \\
+    --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \\
+    --ctx-size 32768 \\
+    --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0`;
+
+const lmsGetCmd = `lms get https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF@Q4_K_M`;
+
 const llamaMtp = `llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3`;
 
 const simonCmd = `llama-server \\
@@ -113,6 +138,21 @@ const faqs = [
     question: '我该怎么判断它值不值得换进我的流程？',
     answer:
       '照 Metarix 的建议：先看内存，再看分数；拿你自己的 5 到 10 个真实任务，在 high 档位跑一遍，对比你现在在用的模型，别只看发布日的榜单。',
+  },
+  {
+    question: 'GGUF 该下哪个仓库？',
+    answer:
+      'Qwen 官方组织没有发布 GGUF。常用来源是 llama.cpp 官方组织的 ggml-org/Qwen4-35B-A3B-GGUF、Unsloth 的 Dynamic 量化、bartowski 的 imatrix 量化，以及 LM Studio 社区仓库。四份都是 Apache 2.0。请不要去下非官方的 uncensored 或 abliterated 量化。',
+  },
+  {
+    question: 'GGUF 文件多大，Mac 要多少内存？',
+    answer:
+      '常见 4-bit 下载大约 32–37 GB，具体因仓库而异（ggml-org 的 Q4_K_M 约 32.9 GB，Unsloth 的 UD-Q4_K_M 约 35.2 GB，LM Studio 社区版约 36.08 GB，bartowski 的 Q4_K_M 约 37.31 GB）。Unsloth 文档写：把约 11.5 GB 的 n-gram 表放在 SSD 上之后，4-bit 权重大约还占 20.5–24.7 GB；他们给苹果统一内存的建议是 24 GB 从 UD-IQ4_XS 起，32 GB 可用 UD-Q4_K_XL。这是工具方数字，本站没有复测。Ollama 默认 36–37 GB，内存偏紧时不要直接 ollama run qwen4。',
+  },
+  {
+    question: '上下文能开到 100 万吗？',
+    answer:
+      '模型原生支持 1,048,576 token，这是能力上限。公开材料没有给出「开到 100 万需要多少内存」的数字。KV cache 会随上下文变大。建议先从 32K 或 64K 起步，看机器余量再加。Ollama 页面虽写 1M 上下文，本站没有核实它的默认 num_ctx。',
   },
 ];
 
@@ -195,7 +235,7 @@ export default function Qwen4LocalMacApiPage() {
         <span>教程</span>
       </div>
       <p className={styles.copyrightBanner}>
-        材料核对于 2026-12-05（北京时间，UTC+8）。规格、榜单、价格来自官方模型卡、Hugging Face 官方博客、Qwen Cloud / 阿里云百炼页面和 Qwen 官方 X 帖。实测案例都是别人发的，每条标了作者和原链接。本站没有自己在 Mac 上跑过这个模型。下面的命令来自官方或工具方文档，速度和内存数字来自作者自己的测试，不是本站复测。
+        正文其余核对于 2026-12-05；GGUF 一节核对于 2026-12-06（北京时间，UTC+8）。规格、榜单、价格来自官方模型卡、Hugging Face 官方博客、Qwen Cloud / 阿里云百炼页面和 Qwen 官方 X 帖。GGUF 体积按仓库文件字节核对。实测案例都是别人发的，每条标了作者和原链接。本站没有自己在 Mac 上跑过这个模型，也没有下载或运行这些 GGUF。下面的命令来自官方或工具方文档，速度和内存数字来自作者自己的测试，不是本站复测。
       </p>
       <header className={styles.hero}>
         <div className={styles.edition}>
@@ -207,12 +247,13 @@ export default function Qwen4LocalMacApiPage() {
             <p className={styles.eyebrow}>QWEN4 · LOCAL / API</p>
             <h1>{pageTitle}</h1>
             <p className={styles.intro}>
-              2026-12-04 10:06（北京时间），官方账号 @Alibaba_Qwen 宣布开源 Qwen4-35B-A3B：35B 总参数里每个 token 只激活约 3B，原生 100 万 token 上下文，Apache 2.0。这篇整理官方规格和官方榜单，给出 API 与 Mac 本地步骤，并附 7 条带作者和链接的实测。本站没有在 Mac 上复测。
+              2026-12-04 10:06（北京时间），官方账号 @Alibaba_Qwen 宣布开源 Qwen4-35B-A3B：35B 总参数里每个 token 只激活约 3B，原生 100 万 token 上下文，Apache 2.0。这篇整理官方规格和官方榜单，给出 API 与 Mac 本地步骤，并增补 GGUF 本地部署，另附 7 条带作者和链接的实测。本站没有下载或运行这些 GGUF，也没有在 Mac 上复测。
             </p>
             <nav className={styles.heroLinks} aria-label="本页目录">
               <a href="#specs">规格</a>
               <a href="#bench">官方榜单</a>
               <a href="#api">API 与本地</a>
+              <a href="#gguf">GGUF</a>
               <Out href={modelCardUrl}>官方模型卡 ↗</Out>
             </nav>
           </div>
@@ -231,7 +272,7 @@ export default function Qwen4LocalMacApiPage() {
           </figure>
         </div>
         <div className={styles.heroFoot}>
-          <span>整理：小亦 · 材料核对于 2026-12-05（北京时间，UTC+8）</span>
+          <span>整理：小亦 · 正文其余核对于 2026-12-05；GGUF 一节核对于 2026-12-06（北京时间，UTC+8）</span>
           <Out href={officialPost}>官方 X 帖</Out>
         </div>
       </header>
@@ -243,9 +284,10 @@ export default function Qwen4LocalMacApiPage() {
           <a href="#bench">2 官方榜单</a>
           <a href="#api">3 调 API</a>
           <a href="#mac">4 Mac 本地</a>
-          <a href="#cases">5 真实案例</a>
-          <a href="#limits">6 不擅长什么</a>
-          <a href="#faq">7 FAQ</a>
+          <a href="#gguf">5 GGUF 本地</a>
+          <a href="#cases">6 真实案例</a>
+          <a href="#limits">7 不擅长什么</a>
+          <a href="#faq">8 FAQ</a>
           <a href="#related">相关阅读</a>
           <a href="#sources">参考链接</a>
         </nav>
@@ -578,9 +620,12 @@ export default function Qwen4LocalMacApiPage() {
             </p>
             <h3>路线 B：llama.cpp（Hugging Face 官方博客给的命令）</h3>
             <p>
-              Hugging Face 与 Qwen 团队联合发布，ggml-org 提供了 <code>Q4_K_M</code>、<code>Q6_K</code>、<code>Q8_0</code> 三档 GGUF，仓库是 <Out href={ggufUrl}>ggml-org/Qwen4-35B-A3B-GGUF</Out>。按该仓库的文件清单相加，<code>Q4_K_M</code> 三个分片合计约 32.9 GB，<code>Q8_0</code> 约 49 GB。博客原文命令：
+              Hugging Face 与 Qwen 团队联合发布。官方博客写 ggml-org 提供 <code>Q4_K_M</code>、<code>Q6_K</code>、<code>Q8_0</code> 三档 GGUF，仓库是 <Out href={ggufUrl}>ggml-org/Qwen4-35B-A3B-GGUF</Out>。按该仓库的文件清单相加，<code>Q4_K_M</code> 三个分片合计约 32.9 GB，<code>Q8_0</code> 约 49 GB。博客原文命令：
             </p>
             <pre className={styles.code}>{llamaServe}</pre>
+            <p>
+              Hugging Face 官方博客原文确有 <code>Q6_K</code>，但 2026-12-06 核对其仓库文件列表时没有 <code>Q6_K</code>；请改用同仓库的 <code>Q4_K_M</code>，或看第 5 节里 Unsloth / bartowski / LM Studio 社区版的 <code>Q6_K</code>。上面这条博客原命令现在对不上仓库。
+            </p>
             <p>要开 MTP 投机解码（官方博客称在 Apple M5 上用 <code>Q4</code> 量化提速约 22%）：</p>
             <pre className={styles.code}>{llamaMtp}</pre>
             <p>
@@ -619,8 +664,252 @@ export default function Qwen4LocalMacApiPage() {
             </ul>
           </section>
 
+          <section className={styles.section} id="gguf">
+            <h2>5. GGUF 本地部署：选哪个仓库、哪种量化</h2>
+            <p>
+              GGUF 是 llama.cpp 用的本地权重格式。Ollama、LM Studio 在本地跑这个模型时，用的也是同一类文件。
+            </p>
+            <p>
+              Qwen 官方组织（<code>Qwen/Qwen4-35B-A3B</code>）发布的是 Transformers / safetensors 权重，<strong>没有官方 GGUF 仓库</strong>。官方模型卡和 Hugging Face 官方博客把本地推理指向 llama.cpp、Ollama 等。下面四个仓库是目前最常用、有公开说明的来源，材料核对于 2026-12-06（北京时间）。本站没有下载或运行这些 GGUF。体积数字是仓库文件字节合计后按工具方页面的 GB 口径转述，本站没有复测。
+            </p>
+            <p>
+              搜索这个模型时，还会看到不少标成 uncensored、abliterated 的非官方量化。那些不是 Qwen 发布的，本文不介绍、不给下载链接。请只用下面列出的来源。
+            </p>
+            <h3>五个要先记住的事实</h3>
+            <ol>
+              <li><strong>文件比名字大。</strong> 名字写 35B，权重文件还包含约 20B 的 n-gram 表（也叫 Engram / PLE）和 MTP 模块，合计约 57B 参数。</li>
+              <li><strong>下载体积不等于运行内存。</strong> n-gram 表可以留在 SSD 上按需读取。ggml-org 的说明写：默认 <code>--lazy-mode auto</code> 时，这张表不会常驻内存。Unsloth 用 <code>--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU</code> 达到类似效果。</li>
+              <li><strong>原生上下文是 1,048,576 token，不代表你应该一上来就开到 100 万。</strong> 上下文越大，KV cache 越占内存。公开材料里没有「开到 100 万需要多少 GB」的官方数字。建议先从 32K 或 64K 起步，再按机器余量往上加。</li>
+              <li><strong>不同仓库的同名量化，体积并不完全一样。</strong> 量化方法、是否含视觉、n-gram 表精度、MTP 放在主文件还是旁边，都会带来几个 GB 的差别。不要混着比。</li>
+              <li>
+                <strong>需要够新的 llama.cpp。</strong> ggml-org 和 Unsloth 都写明：要带 <code>qwen4_moe</code> 支持的版本，起点是 <Out href={llamaPrUrl}>llama.cpp #33626</Out>。请用最新 <code>master</code> 或当前稳定发行版，不要用发布日之前的旧构建。
+              </li>
+            </ol>
+            <h3>四个常用仓库</h3>
+            <div className={styles.tableWrap}>
+              <table className={styles.ggufRepos}>
+                <thead>
+                  <tr>
+                    <th>仓库</th>
+                    <th>是谁</th>
+                    <th>当前能直接看到的常用量化（下载体积）</th>
+                    <th>备注</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><Out href={ggufUrl}>ggml-org/Qwen4-35B-A3B-GGUF</Out></td>
+                    <td>llama.cpp 官方组织；Hugging Face 官方博客推荐</td>
+                    <td><code>Q2_K</code> 27.9 GB；<code>Q4_K_M</code> 32.9 GB；<code>Q8_0</code> 49.0 GB（均为 3 个分片合计）。另有视觉 <code>mmproj-Q8_0</code> 0.61 GB，以及 MTP 旁路文件 <code>Q4_0</code> 1.09 GB / <code>Q8_0</code> 2.01 GB / <code>BF16</code> 3.76 GB</td>
+                    <td>仓库说明：<code>Q8_0</code> 和 <code>Q4_K_M</code> 未用 imatrix；20B PLE 表是 IQ4_NL；默认 lazy-load，表不常驻内存。许可 Apache 2.0</td>
+                  </tr>
+                  <tr>
+                    <td><Out href={unslothGgufUrl}>unsloth/Qwen4-35B-A3B-GGUF</Out></td>
+                    <td>Unsloth Dynamic 量化</td>
+                    <td>从约 21.3 GB（<code>UD-IQ1_S</code>）到 112.8 GB（<code>BF16</code>）。常用：<code>UD-IQ3_XXS</code> 28.7 GB、<code>UD-IQ4_XS</code> 32.0 GB、<code>UD-Q4_K_S</code> 34.2 GB、<code>UD-Q4_K_M</code> 35.2 GB、<code>UD-Q4_K_XL</code> 36.2 GB、<code>UD-Q5_K_M</code> 42.4 GB、<code>UD-Q6_K</code> 50.9 GB、<code>UD-Q8_K_XL</code> 62.3 GB</td>
+                    <td>每个量化是 2 个分片，第 2 个是 n-gram 表。另有 <code>mmproj-F16</code> / <code>BF16</code> 约 0.90 GB、<code>mmproj-F32</code> 1.79 GB。许可 Apache 2.0</td>
+                  </tr>
+                  <tr>
+                    <td><Out href={bartowskiGgufUrl}>bartowski/Qwen4-35B-A3B-GGUF</Out></td>
+                    <td>bartowski，用 llama.cpp b12969 + imatrix</td>
+                    <td>作者建议先下 <Out href={bartowskiQ4Url}>Q4_K_M（37.31 GB）</Out>。其他常用：<code>IQ4_XS</code> 32.23 GB、<code>Q4_K_S</code> 35.79 GB、<code>Q5_K_M</code> 43.15 GB、<code>Q6_K</code> 53.34 GB、<code>Q8_0</code> 60.00 GB、<code>bf16</code> 112.81 GB</td>
+                    <td>README 写明 MTP 已打进这些量化；另有 <code>mmproj</code> f16/bf16 约 0.90 GB。许可 Apache 2.0</td>
+                  </tr>
+                  <tr>
+                    <td><Out href={lmstudioGgufUrl}>lmstudio-community/Qwen4-35B-A3B-GGUF</Out></td>
+                    <td>LM Studio 团队用 llama.cpp 转的社区版</td>
+                    <td><code>Q4_K_M</code> 36.08 GB（单文件）；<code>Q6_K</code> 51.31 GB（单文件）；<code>Q8_0</code> 59.99 GB（2 个分片）；<code>mmproj-BF16</code> 0.90 GB</td>
+                    <td>适合在 LM Studio 里直接搜。许可 Apache 2.0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              补充：ggml-org 当前文件列表里还有一份 <code>Q4_K</code>，3 个分片合计与 <code>Q4_K_M</code> 同为 32.90 GB。页面右侧的硬件表只标了 <code>Q4_K_M</code> 32.9 GB。Hugging Face 2026-12-04 的官方博客曾写 ggml-org 提供 <code>Q4_K_M</code>、<code>Q6_K</code>、<code>Q8_0</code> 三档；<strong>2026-12-06 核对该仓库时，没有 <code>Q6_K</code> 文件</strong>。如果要 6-bit，请用 Unsloth、bartowski 或 LM Studio 社区版的 <code>Q6_K</code>，不要再复制博客里的 <code>ggml-org/...:Q6_K</code>。
+            </p>
+            <Shot
+              src={`${img}/ggml-org-gguf.png`}
+              alt="ggml-org 的 Qwen4-35B-A3B-GGUF 模型卡页面截图"
+              width={1280}
+              height={1400}
+              caption="图：ggml-org/Qwen4-35B-A3B-GGUF 模型卡，本机于 2026-12-06 19:49（北京时间）截取。可见 Q4_K_M 32.9 GB、Q8_0 49 GB，以及 PLE 默认不常驻内存的说明。"
+              href={ggufUrl}
+              link="ggml-org/Qwen4-35B-A3B-GGUF"
+            />
+            <h3>下载体积和「表放在 SSD 上」之后还占多少</h3>
+            <p>Unsloth 文档把同一套量化拆成三列，比较清楚（文档更新于 2026-12-04）：</p>
+            <div className={styles.tableWrap}>
+              <table className={styles.ggufSizes}>
+                <thead>
+                  <tr>
+                    <th>量化</th>
+                    <th>下载体积</th>
+                    <th>n-gram 表（可放 SSD）</th>
+                    <th>表在磁盘上时的权重体积</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>UD-IQ3_XXS</code></td>
+                    <td>28.7 GB</td>
+                    <td>IQ4_NL / 11.5 GB</td>
+                    <td>17.2 GB</td>
+                  </tr>
+                  <tr>
+                    <td><code>UD-IQ4_XS</code></td>
+                    <td>32.0 GB</td>
+                    <td>IQ4_NL / 11.5 GB</td>
+                    <td>20.5 GB</td>
+                  </tr>
+                  <tr>
+                    <td><code>UD-Q4_K_M</code></td>
+                    <td>35.2 GB</td>
+                    <td>IQ4_NL / 11.5 GB</td>
+                    <td>23.7 GB</td>
+                  </tr>
+                  <tr>
+                    <td><code>UD-Q4_K_XL</code></td>
+                    <td>36.2 GB</td>
+                    <td>IQ4_NL / 11.5 GB</td>
+                    <td>24.7 GB</td>
+                  </tr>
+                  <tr>
+                    <td><code>UD-Q5_K_M</code></td>
+                    <td>42.4 GB</td>
+                    <td>Q5_1 / 15.4 GB</td>
+                    <td>27.0 GB</td>
+                  </tr>
+                  <tr>
+                    <td><code>UD-Q6_K</code></td>
+                    <td>50.9 GB</td>
+                    <td>Q8_0 / 21.8 GB</td>
+                    <td>29.2 GB</td>
+                  </tr>
+                  <tr>
+                    <td><code>UD-Q8_K_XL</code></td>
+                    <td>62.3 GB</td>
+                    <td>Q8_0 / 21.8 GB</td>
+                    <td>40.5 GB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              这是 Unsloth 对自己量化的测量，不能直接套到 bartowski 或 ggml-org 的同名文件上。看图还要另加 mmproj（约 0.6–1.8 GB）。上下文的 KV cache 也要另算，上表不含这一块。
+            </p>
+            <h3>Mac 上大概要多少内存</h3>
+            <p>按 Unsloth 文档「RAM + VRAM，或苹果统一内存」：</p>
+            <div className={styles.tableWrap}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>量化档</th>
+                    <th>工具方给出的内存需求</th>
+                    <th>文档建议的起点</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>3-bit（如 <code>UD-IQ3_XXS</code>）</td>
+                    <td>17–19 GB</td>
+                    <td>总内存 18 GB 时，用短上下文试试</td>
+                  </tr>
+                  <tr>
+                    <td>4-bit（如 <code>UD-IQ4_XS</code>、<code>UD-Q4_K_XL</code>）</td>
+                    <td>21–25 GB</td>
+                    <td>24 GB 统一内存的 Mac 从 <code>UD-IQ4_XS</code> 开始；32 GB 可用 <code>UD-Q4_K_XL</code></td>
+                  </tr>
+                  <tr>
+                    <td>5-bit</td>
+                    <td>26–28 GB</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>6-bit</td>
+                    <td>29–31 GB</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>8-bit</td>
+                    <td>41 GB</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>这些是工具方数字，本站没有在 Mac 上复测。「能加载」不等于「开到很大上下文还舒服」。</p>
+            <p>
+              其他仓库没有给出同样口径的 Mac 内存表。只能参考下载体积，并记住：若运行时把 n-gram 表放在 SSD，常驻内存会小于文件体积；若把整份文件都加载进统一内存，就要按文件体积再加 KV cache 来估。
+            </p>
+            <p>
+              Ollama 官方库页把默认的 <code>qwen4</code> / <code>qwen4:35b-a3b</code> 标成 36–37 GB。24 GB 或刚满 32 GB 的机器，不要直接 <code>ollama run qwen4</code>，更容易选 Unsloth 的 3-bit / <code>UD-IQ4_XS</code>，并确认 n-gram 表走了 SSD。
+            </p>
+            <h3>用 llama.cpp 跑</h3>
+            <p>先安装或编译最新的 llama.cpp（需要 Qwen4 支持）。Hugging Face 官方博客和 ggml-org 仓库给的启动方式：</p>
+            <pre className={styles.code}>{llamaQ4Serve}</pre>
+            <p>
+              开 MTP 投机解码（博客示例用 3 个草稿 token；Unsloth 在自己的测试里更推荐 <code>--spec-draft-n-max 2</code>，并说深度 3、4 反而可能更慢。本站未测，建议先试 2）：
+            </p>
+            <pre className={styles.code}>{llamaMtp2}</pre>
+            <p>bartowski 仓库的写法（他们的 README；安装脚本来自 llama.app）：</p>
+            <pre className={styles.code}>{bartowskiServe}</pre>
+            <p>
+              MTP 同样加 <code>--spec-type draft-mtp</code>。启动后默认在 <code>http://localhost:8080</code> 提供网页对话。
+            </p>
+            <p>
+              Unsloth 量化、并把 n-gram 表放 SSD 的写法（官方文档，24 GB 档也可把 <code>UD-Q4_K_XL</code> 换成 <code>UD-IQ4_XS</code>）：
+            </p>
+            <pre className={styles.code}>{unslothCtxCmd}</pre>
+            <p>
+              <code>--ctx-size 32768</code> 是 Simon Willison 实测时用的值，不是官方强制值。先用 32K 跑通，再视内存加大。不要一上来写成 1048576。
+            </p>
+            <p>
+              如果要看图，按仓库说明加上对应的 <code>--mmproj</code>（例如 Unsloth 的 <code>mmproj-BF16.gguf</code> 或 ggml-org 的 <code>mmproj-Qwen4-35B-A3B-Q8_0.gguf</code>）。不看图可以不加。
+            </p>
+            <h3>用 Ollama 跑</h3>
+            <pre className={styles.code}>{ollamaCmd}</pre>
+            <p>Ollama 库页（2026-12-05 核过，标签名与体积以实时页面为准）曾列出：</p>
+            <ul>
+              <li><code>qwen4:latest</code> / <code>qwen4:35b-a3b</code>：36–37 GB，1M 上下文，文本 + 图片</li>
+              <li><code>qwen4:35b-a3b-q4_K_M</code>：37 GB</li>
+              <li><code>qwen4:35b-a3b-bf16</code>：114 GB</li>
+              <li>另有 MLX / NVFP4 标签，不是 GGUF，这里不展开</li>
+            </ul>
+            <p>
+              Ollama 把能力写成 1M 上下文，但<strong>本站没有核实它默认实际加载多大 <code>num_ctx</code></strong>。如果要加长上下文，请在 Ollama 的文档或模型参数里改，并看着内存，不要假设开箱即是 100 万。
+            </p>
+            <h3>用 LM Studio 跑</h3>
+            <p>
+              按 LM Studio 官方文档和 Hugging Face 的 <Out href={hfLmstudioDocsUrl}>GGUF usage with LM Studio</Out>：
+            </p>
+            <ol>
+              <li>安装最新版 <Out href={lmstudioAppUrl}>LM Studio</Out>（官方写明支持苹果芯片 Mac）。</li>
+              <li>如有需要，用 <code>⌘ Shift R</code> 管理 / 更新 llama.cpp 运行时，确保支持 Qwen4。</li>
+              <li>
+                打开 Discover（Mac 上 <code>⌘ 2</code>），搜索 <code>Qwen4-35B-A3B</code>，或把仓库地址贴进搜索框，例如 <Out href={lmstudioGgufUrl}>https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF</Out>。选量化后下载。官方文档对一般模型的建议是：机器够的话选 4-bit 或更高。
+              </li>
+              <li>到 Chat，打开模型加载器，选刚下载的文件。加载时可以改上下文长度等参数，先用 32K 或 64K。</li>
+              <li>也可以用命令行（Hugging Face 文档里的 <code>@量化名</code> 写法）：</li>
+            </ol>
+            <pre className={styles.code}>{lmsGetCmd}</pre>
+            <p>
+              LM Studio 社区仓库当前有 <code>Q4_K_M</code>、<code>Q6_K</code>、<code>Q8_0</code>。bartowski 的 README 也写这些量化可以在 LM Studio 里用。本站没有在 LM Studio 里实际点过下载。
+            </p>
+            <h3>上下文和思考模式的限制</h3>
+            <ul>
+              <li>模型原生支持 1,048,576 token，这是能力上限，不是推荐的默认加载长度。</li>
+              <li>公开材料没有给出「GGUF + 100 万上下文需要多少统一内存」的数字。KV cache 会随上下文增长，和是否把 n-gram 表放 SSD 是两件事。</li>
+              <li>官方模型卡建议：在 1M 上下文里，思考内容最大输出可设 262,144 token，最终回答 131,072 token。本地如果把输出上限设得太小，长思考可能被截断。</li>
+              <li>默认是思考模式（<code>reasoning_effort=high</code>）。只想快问快答，在 llama.cpp 里用 <code>--reasoning off</code>，并改用非思考采样：temperature 0.7、top_p 0.8、presence_penalty 1.5。</li>
+              <li>社区有测试提到，复杂编程题会先想一万多到两万多 token 才写代码。把上下文或输出上限卡在 16K，可能看起来像「模型没回答」。</li>
+            </ul>
+            <p>
+              想把本地服务接到自己的脚本：把 <code>OPENAI_BASE_URL</code> 指到 <code>http://localhost:8080/v1</code>（或 Ollama / LM Studio 的本地端口）。Codex 和 Antigravity 能不能直接填自定义 OpenAI 兼容地址，请以它们自己的文档为准，本文没有验证。
+            </p>
+          </section>
+
           <section className={styles.section} id="cases">
-            <h2>5. 真实案例：别人怎么用、跑多快</h2>
+            <h2>6. 真实案例：别人怎么用、跑多快</h2>
             <p>
               下面全部是发布后 1–2 天内别人公开发的测试，作者和链接都在表里。速度数字都是个人自测，上下文、量化、引擎版本不同，<strong>只能当量级参考，不能当排名</strong>。
             </p>
@@ -695,7 +984,7 @@ export default function Qwen4LocalMacApiPage() {
           </section>
 
           <section className={styles.section} id="limits">
-            <h2>6. 它不擅长什么，用之前要知道</h2>
+            <h2>7. 它不擅长什么，用之前要知道</h2>
             <ul>
               <li>
                 <strong>难编程别指望超过大模型。</strong> 独立机构测的 FrontierCode-AA 2.0，它 16.1，Qwen3.8-Flash-Next 27.1。有位用户 <Out href={vibeUrl}>@vibemapper</Out> 在 36 GB Mac 上 64K 提示词后测它：写出来 183–194 token/s，但自己的 16 个编程测试只得 11.1 分（7 次运行 9–13 分），Inkling 2 Mini 是 15 分、104 token/s。这是一个人的小样本，只说明「快不等于好」。
@@ -716,7 +1005,7 @@ export default function Qwen4LocalMacApiPage() {
           </section>
 
           <section className={styles.section} id="faq">
-            <h2>7. 常见问题</h2>
+            <h2>8. 常见问题</h2>
             {faqs.map((item) => (
               <div key={item.question}>
                 <h3>{item.question}</h3>
@@ -753,6 +1042,13 @@ export default function Qwen4LocalMacApiPage() {
               <li><Out href={ollamaUrl}>Ollama：qwen4</Out></li>
               <li><Out href={unslothUrl}>Unsloth：Qwen4 35B-A3B 本地运行指南</Out></li>
               <li><Out href={ggufUrl}>ggml-org GGUF 仓库</Out></li>
+              <li><Out href={unslothGgufUrl}>Unsloth GGUF：unsloth/Qwen4-35B-A3B-GGUF</Out></li>
+              <li><Out href={bartowskiGgufUrl}>bartowski GGUF：bartowski/Qwen4-35B-A3B-GGUF</Out></li>
+              <li><Out href={lmstudioGgufUrl}>LM Studio 社区 GGUF：lmstudio-community/Qwen4-35B-A3B-GGUF</Out></li>
+              <li><Out href={hfLmstudioDocsUrl}>Hugging Face：GGUF usage with LM Studio</Out></li>
+              <li><Out href={lmstudioDownloadDocsUrl}>LM Studio：Download an LLM</Out></li>
+              <li><Out href={llamaPrUrl}>llama.cpp #33626（qwen4_moe 支持）</Out></li>
+              <li><Out href={engramReadmeUrl}>Unsloth Engram / n-gram 表说明</Out></li>
             </ul>
             <h3>独立数据与实测</h3>
             <ul>
