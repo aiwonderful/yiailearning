@@ -3141,5 +3141,92 @@
     ],
     "quotes": [],
     "authorAvatar": "https://search01.shengcaiyoushu.com/upload/avatar/Fv1bSn9yffKGAtwSzRk9yX0qDXM0"
+  },
+  {
+    "slug": "leo-ai-education-business-profit-doubled",
+    "status": "published",
+    "title": "Leo 把 AI 用进国际教育业务，公司利润翻倍",
+    "author": "Leo～AI获客",
+    "topics": [
+      "service",
+      "automation"
+    ],
+    "rank": 106,
+    "publishedAt": "2026-12-03T11:50:57.000Z",
+    "resultLabel": "公司利润变化，作者自述",
+    "results": [
+      {
+        "value": "翻倍",
+        "label": "公司利润变化，作者自述"
+      }
+    ],
+    "summary": "Leo 在国际教育行业做过销售、服务和团队管理。早期尝试做内容获客，发出去却少有人留言。他后来把 AI 用进获客、销售和客户服务，让团队有余力维护更多真人口播账号，也减少了跟进遗漏。据他复盘，获客成本下降，公司利润翻了一倍。",
+    "ctaCopy": "Leo 在原帖里复盘了国际教育业务从内容获客到客户跟进的变化。",
+    "questions": [
+      "长服务周期的业务从哪里引入 AI？",
+      "获客成本下降后怎样判断效果？",
+      "销售和服务环节分别有哪些瓶颈？",
+      "哪些决定仍需要人工把关？"
+    ],
+    "quotes": [],
+    "authorAvatar": "https://search01.shengcaiyoushu.com/upload/avatar/FoAyi-rDy5ylIDtfmVWaVfPwekIU"
+  },
+  {
+    "slug": "achao-first-ai-fde-restaurant-project",
+    "status": "published",
+    "title": "阿超首次交付 AI 企业项目，客户估算节省人工和新增业绩合计约 40 万元",
+    "author": "阿超",
+    "topics": [
+      "service",
+      "automation"
+    ],
+    "rank": 107,
+    "publishedAt": "2026-12-02T13:11:39.000Z",
+    "resultLabel": "客户估算的人工节省与新增业绩之和",
+    "results": [
+      {
+        "value": "约 40 万元",
+        "label": "客户估算的人工节省与新增业绩之和"
+      }
+    ],
+    "summary": "毕业后，阿超开始做 AI 企业服务。第一单来自一家餐饮代运营公司，他在里面做了三个月。项目推进时，他发现企业的数据和审核流程得先理顺，自动化才能接住实际业务。复盘时，客户估算，省下的人工和团队额外做出的业绩合计约四十万元。",
+    "ctaCopy": "阿超把第一次企业交付中遇到的数据、组织和培训难题写进了精华帖。",
+    "questions": [
+      "第一次企业交付怎样找到真正的业务瓶颈？",
+      "为什么数据问题会拖住项目？",
+      "员工怎样把新工具用进日常？",
+      "项目完成后怎样核对经营效果？"
+    ],
+    "quotes": [],
+    "authorAvatar": "https://search01.shengcaiyoushu.com/upload/avatar/FqExr0eRxGpfJUUjb-Dv1H83o4c4"
+  },
+  {
+    "slug": "wanyan-ai-bead-art-brand-collabs",
+    "status": "published",
+    "title": "婉嫣用 AI 做拼豆内容，7000 多粉的账号一个月发布 8 条商单",
+    "author": "婉嫣",
+    "topics": [
+      "content",
+      "automation"
+    ],
+    "rank": 108,
+    "publishedAt": "2026-12-03T15:51:43.000Z",
+    "resultLabel": "11 月实际发布的合作内容，作者自述",
+    "results": [
+      {
+        "value": "8 条",
+        "label": "11 月实际发布的合作内容，作者自述"
+      }
+    ],
+    "summary": "婉嫣最初靠手工在屏幕上一格一格描拼豆图纸，一张复杂的图曾花掉她三个小时。账号接到首次品牌合作后，后来又有了长期合作。她逐渐用 AI 分担图纸和内容制作，自己继续检查成品。按她的复盘，账号有七千多粉丝时，十一月发布了八条商单。",
+    "ctaCopy": "婉嫣在原帖里复盘了手工制图转向 AI 辅助，以及广告内容交付时遇到的难题。",
+    "questions": [
+      "小账号怎样拿到第一次品牌合作？",
+      "长期合作对内容更新有什么要求？",
+      "哪些内容环节可以交给 AI 分担？",
+      "交付前怎样检查生成内容？"
+    ],
+    "quotes": [],
+    "authorAvatar": "https://search01.shengcaiyoushu.com/upload/avatar/FizrvveL8CK2OD85YMyEniuAUPTB"
   }
 ]
