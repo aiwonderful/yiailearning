@@ -348,6 +348,33 @@
   background: var(--soft);
 }
 
+.alphaShot img,
+.heroPhoto.alphaShot img {
+  background-color: #ece7dc;
+  background-image:
+    linear-gradient(45deg, #d4cfc3 25%, transparent 25%),
+    linear-gradient(-45deg, #d4cfc3 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d4cfc3 75%),
+    linear-gradient(-45deg, transparent 75%, #d4cfc3 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.layerGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.layerGrid .spanAll {
+  grid-column: 1 / -1;
+}
+
+.layerGrid .figure {
+  margin: 0;
+}
+
 .posterLink {
   display: block;
   line-height: 0;
@@ -438,8 +465,13 @@
   }
 
   .heroGrid,
-  .pair {
+  .pair,
+  .layerGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .layout {

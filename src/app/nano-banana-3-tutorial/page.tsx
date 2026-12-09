@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { siteConfig } from '@/lib/config';
 import styles from './tutorial.module.css';
 
-const pageTitle = 'Nano Banana 3 教程：一句话拆图层、出透明底，做游戏素材全流程';
+const pageTitle = 'Nano Banana 3 实测：一句话拆图层、出透明底，做游戏素材全流程';
 const title = pageTitle;
 const description =
-  'Google 2026-12-08 发布 Nano Banana 3：点一下或一句话只改一个物体，把一张图拆成背景、物体、文字图层，直接出透明底 PNG。本文按官方文档整理 Gemini App、AI Studio 和 API 的入口，给出拆图层、透明底、抠单个物体的步骤和可复制代码，附 fofr 的游戏 sprite 提示词和 API 价格（与 2.1 相同，8K 为新增档位）。本站尚未自己出图。';
+  'Google 2026-12-08 发布 Nano Banana 3：点一下或一句话只改一个物体，把一张图拆成背景、物体、文字图层，直接出透明底 PNG。本文按官方文档整理入口和 API 代码，并放上本站 2026-12-09 在 Gemini App 里、不写代码做出的透明底、拆图层、只改/只抠单个物体结果图。本站在 App 里实测拆图层可用。附 fofr 的游戏 sprite 提示词和 API 价格（与 2.1 相同，8K 为新增档位）。8K 放大本站未测。';
 const pagePath = '/nano-banana-3-tutorial';
 const pageUrl = `${siteConfig.url}${pagePath}`;
 const img = '/images/nano-banana-3-tutorial';
@@ -39,6 +39,11 @@ const deepmindQuote =
   'Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.';
 
 const fofrPrompt = `Build a fast, simple, finessed web app showcasing Nano Banana 3 (gemini-nano-banana-3) native 4-channel RGBA transparency (response_format.background: 'transparent', mime_type: 'image/png') and multi-frame character consistency. Let people upload any photo as the basis of the sprite. Tuck a few fresh, non-cliche examples behind an Examples drawer, not the main nav. Allow users to pick a view (platformer, isometric, top-down) and an action ("jump"), generate a crisp transparent multi-frame sprite sheet in parallel, test it on a clean interactive canvas (no game graphics or scenery), and export the transparent PNG sheet plus JSON atlas.`;
+
+const siteCompassPrompt = 'A brass steampunk compass game icon with crisp silhouette edges, isolated on a transparent background, no white outline, no outer glow, no drop shadow.';
+const siteFoxPrompt = 'A cute chibi fox adventurer with a green scarf and a small backpack, full body, side view, 2D game character style, isolated on a transparent background.';
+const siteMugEditPrompt = 'Change only the coffee mug to a red ceramic mug. Keep everything else exactly the same.';
+const siteMugExtractPrompt = 'Segment and extract only the coffee mug onto a transparent background. Keep its original position, scale and edge detail. Remove everything else.';
 
 const transparentExample = `from google import genai
 import base64
@@ -143,7 +148,7 @@ const faqs = [
   {
     question: 'Gemini App 里能拆图层吗？',
     answer:
-      '官方 App 稿只写了选中单个物体编辑和透明背景，没提图层。PCMag 报道说拆图层首发时只对开发者开放。本站未实测，建议用 API 或 AI Studio。',
+      '官方 App 稿只写了选中单个物体编辑和透明背景，没提图层。PCMag 报道说拆图层首发时只对开发者开放。本站 2026-12-09 在 Gemini App 里实测拆图层可用。官方文档没有写 App 里有这个功能，推出范围可能因账号或地区而不同。开发者仍可以用 API。',
   },
   {
     question: '拆一次图层要花几张图的钱？',
@@ -190,18 +195,18 @@ export const metadata: Metadata = {
     description,
     url: pageUrl,
     type: 'article',
-    images: [{
-      url: `${img}/compass-transparent.png`,
-      width: 1320,
-      height: 706,
-      alt: 'Gemini API 官方文档里的透明底指南针示意图：左侧是黄铜蒸汽朋克指南针，右侧是保留透明通道后改成铜绿材质的同一只指南针。棋盘格是文档用来表示透明区域的底。本站尚未自己出图。',
+      images: [{
+      url: `${img}/site-compass.webp`,
+      width: 1400,
+      height: 1400,
+      alt: '本站 2026-12-09 实测的透明底黄铜蒸汽朋克指南针图标，RGBA PNG，约 58% 的像素完全透明。',
     }],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: [`${img}/compass-transparent.png`],
+    images: [`${img}/site-compass.webp`],
   },
 };
 
@@ -217,6 +222,7 @@ function Shot({
   caption,
   href,
   link,
+  alpha,
 }: {
   src: string;
   alt: string;
@@ -225,9 +231,10 @@ function Shot({
   caption: string;
   href?: string;
   link?: string;
+  alpha?: boolean;
 }) {
   return (
-    <figure className={styles.figure}>
+    <figure className={alpha ? `${styles.figure} ${styles.alphaShot}` : styles.figure}>
       <Image src={src} alt={alt} width={width} height={height} />
       <figcaption>
         <span>{caption}</span>
@@ -246,19 +253,19 @@ export default function NanoBanana3TutorialPage() {
         <span>教程</span>
       </div>
       <p className={styles.copyrightBanner}>
-        材料核对于 2026-12-09（北京时间，UTC+8）。步骤按官方文档整理。功能说明来自 Google 官方博客、Gemini App 官方稿、DeepMind 模型页和 Gemini API 官方文档；价格来自 Gemini Developer API 官方定价页和 Google Cloud 定价页；fofr 的 sprite 提示词来自他的 X 原帖全文。本站尚未自己出图。没有实测的地方都标了「未实测」。
+        材料核对于 2026-12-09（北京时间，UTC+8）。功能说明来自 Google 官方博客、Gemini App 官方稿、DeepMind 模型页和 Gemini API 官方文档；价格来自 Gemini Developer API 官方定价页和 Google Cloud 定价页；fofr 的 sprite 提示词来自他的 X 原帖全文。本站 2026-12-09 在 Gemini App 里、不写代码，实测了透明底、拆图层、只改/只抠单个物体（结果图见文中）。本站在 Gemini App 里实测拆图层可用；官方文档没有写 App 里有这个功能，推出范围可能因账号或地区而不同。8K 放大本站未测；其他未测步骤仍标「未实测」。
       </p>
       <header className={styles.hero}>
         <div className={styles.edition}>
           <span>小亦的 AI 学习实验室</span>
-          <span>教程 · 2026-12-09</span>
+          <span>实测教程 · 2026-12-09</span>
         </div>
         <div className={styles.heroGrid}>
           <div>
             <p className={styles.eyebrow}>NANO BANANA 3 · GAME ASSETS</p>
             <h1>{pageTitle}</h1>
             <p className={styles.intro}>
-              2026-12-08，Google 发布了图像模型 Nano Banana 3（API 模型名 <code>gemini-nano-banana-3</code>）。这一代主打精确编辑：可以只改一个物体，把一张平面图拆成图层，也可以直接出透明底 PNG。原生输出是 1K 和 2K，最高可放大到 8K。本文按官方文档整理入口、步骤和可复制代码。本站尚未自己出图。
+              2026-12-08，Google 发布了图像模型 Nano Banana 3（API 模型名 <code>gemini-nano-banana-3</code>）。这一代主打精确编辑：可以只改一个物体，把一张平面图拆成图层，也可以直接出透明底 PNG。原生输出是 1K 和 2K，最高可放大到 8K。本站 2026-12-09 在 Gemini App 里、不写代码，实测了透明底、拆图层、只改/只抠单个物体。8K 放大本站未测。
             </p>
             <nav className={styles.heroLinks} aria-label="本页目录">
               <a href="#layers">拆图层</a>
@@ -267,17 +274,17 @@ export default function NanoBanana3TutorialPage() {
               <Out href={imageDocsUrl}>官方文档 ↗</Out>
             </nav>
           </div>
-          <figure className={styles.heroPhoto}>
+          <figure className={`${styles.heroPhoto} ${styles.alphaShot}`}>
             <Image
-              src={`${img}/compass-transparent.png`}
-              alt="Gemini API 官方文档示意图：透明底黄铜指南针，以及保留透明通道后改成铜绿材质的编辑结果。棋盘格只是文档用来显示透明区域。"
-              width={1320}
-              height={706}
+              src={`${img}/site-compass.webp`}
+              alt="本站 2026-12-09 实测的透明底黄铜蒸汽朋克指南针。棋盘格是网页垫底，用来显示透明区域。"
+              width={1400}
+              height={1400}
               priority
             />
             <figcaption>
-              <span>图：Gemini API 官方文档里的透明底示意图。棋盘格是文档用来表示透明区域的底，不是要写进提示词的画面。本站尚未自己出图。材料核对于 2026-12-09。</span>
-              <Out href={imageDocsUrl}>官方文档</Out>
+              <span>图：本站 2026-12-09 实测的透明底指南针。棋盘格是网页垫在图下面的，不是生成进像素里的画面。8K 放大本站未测。</span>
+              <a href="#transparent">实测图</a>
             </figcaption>
           </figure>
         </div>
@@ -344,8 +351,8 @@ export default function NanoBanana3TutorialPage() {
                   <tr>
                     <td>Gemini App</td>
                     <td>18 岁以上的 Gemini 用户都有，额度按订阅档位不同</td>
-                    <td>新图片编辑器：选中单个物体编辑、直接生成透明背景、模板和图库、自定义风格（用 @风格名 调用）；一次最多出 4 张，Google AI Pro / Ultra 最多 10 张</td>
-                    <td>Gemini App 官方稿</td>
+                    <td>官方稿：选中单个物体编辑、直接生成透明背景、模板和图库、自定义风格（用 @风格名 调用）；一次最多出 4 张，Google AI Pro / Ultra 最多 10 张。本站 2026-12-09 在 Gemini App 里实测拆图层可用，并实测了透明底、只改杯子和抠杯子。官方稿没写拆图层，推出范围可能因账号或地区而不同。</td>
+                    <td>Gemini App 官方稿；拆图层为本站当天实测</td>
                   </tr>
                   <tr>
                     <td>Google Search、Gemini Notebook</td>
@@ -381,7 +388,7 @@ export default function NanoBanana3TutorialPage() {
               </table>
             </div>
             <p className={styles.note}>
-              拆图层在 Gemini App 里能不能用，官方没有说明。PCMag 报道说这个功能首发时只对开发者开放（AI Studio、Gemini API、Gemini Enterprise Agent Platform）。本站未实测，想拆图层请先走 API 或 AI Studio。
+              官方 App 稿没有写拆图层。PCMag 报道说这个功能首发时只对开发者开放（AI Studio、Gemini API、Gemini Enterprise Agent Platform）。本站 2026-12-09 在 Gemini App 里实测拆图层可用。官方文档没有写 App 里有这个功能，推出范围可能因账号或地区而不同。开发者仍可以用下面的 API 代码。
             </p>
           </section>
 
@@ -389,7 +396,7 @@ export default function NanoBanana3TutorialPage() {
             <h2>2. 实操一：出透明底（贴纸、图标、角色立绘）</h2>
             <h3>在 Gemini App 里（不写代码）</h3>
             <p>
-              官方说现在可以直接生成透明背景的图，适合做贴纸、图标和设计素材。具体按钮位置官方没给截图说明，<strong>本站未实测</strong>。
+              官方说现在可以直接生成透明背景的图，适合做贴纸、图标和设计素材。本站 2026-12-09 在 Gemini App 里、不写代码，用本节末尾的英文提示词出了透明底指南针和狐狸。具体按钮位置官方没给截图说明，本文不写按钮路径。
             </p>
             <p>【示意提示词·本站编写】官方没有原样给过这句中文，本站也没跑过：</p>
             <blockquote className={styles.note}>
@@ -406,7 +413,7 @@ export default function NanoBanana3TutorialPage() {
               alt="官方文档示意图：左侧是透明底的黄铜蒸汽朋克指南针，右侧是把材质改成铜绿后仍保留透明通道的同一只指南针。棋盘格是文档的透明示意，不是本站生成的图。"
               width={1320}
               height={706}
-              caption="图：Gemini API 官方文档「Generate a transparent RGBA asset」。左侧是生成的透明底指南针，右侧是编辑材质后仍保留透明通道。棋盘格是文档用来显示 alpha 的底。本站尚未自己出图。"
+              caption="图：Gemini API 官方文档「Generate a transparent RGBA asset」。左侧是文档里的透明底指南针，右侧是编辑材质后仍保留透明通道。棋盘格是文档用来显示 alpha 的底。下面两张才是本站实测。"
               href={imageDocsUrl}
               link="图像生成文档"
             />
@@ -418,6 +425,30 @@ export default function NanoBanana3TutorialPage() {
               <li><code>background: &quot;transparent&quot;</code> 配 <code>mime_type: &quot;image/jpeg&quot;</code> 会返回 <code>400 INVALID_ARGUMENT</code>。</li>
               <li>切 sprite 或算紧贴边框时，把 {'alpha < 16'} 的像素当作空白（空白处可能有 alpha 1 到 5 的零星像素）。</li>
             </ul>
+            <h3>本站实测（2026-12-09）</h3>
+            <p>
+              下面两张是本站 2026-12-09 在 Gemini App 里、不写代码出的透明底图。棋盘格是网页垫在图下面的，用来看出透明区域，不是写进提示词、也不是画进像素里的。
+            </p>
+            <p>指南针提示词：</p>
+            <blockquote className={styles.code}>{siteCompassPrompt}</blockquote>
+            <Shot
+              src={`${img}/site-compass.webp`}
+              alt="本站 2026-12-09 实测的透明底黄铜蒸汽朋克指南针，背景是网页垫的棋盘格。"
+              width={1400}
+              height={1400}
+              caption="本站实测：透明底指南针。原文件 2048×2048 RGBA，大约 58% 的像素完全透明。"
+              alpha
+            />
+            <p>角色提示词：</p>
+            <blockquote className={styles.code}>{siteFoxPrompt}</blockquote>
+            <Shot
+              src={`${img}/site-fox.webp`}
+              alt="本站 2026-12-09 实测的透明底 Q 版狐狸冒险者，绿围巾和小背包，侧面全身。"
+              width={1050}
+              height={1400}
+              caption="本站实测：透明底狐狸角色。原文件 1752×2336 RGBA。"
+              alpha
+            />
           </section>
 
           <section className={styles.section} id="layers">
@@ -434,13 +465,39 @@ export default function NanoBanana3TutorialPage() {
             <pre className={styles.code}>{layerExample}</pre>
             <Shot
               src={`${img}/kyoto-layers.png`}
-              alt="官方文档示意图：一张京都海报被拆成输入图、补全后的背景、鸟居、坐着的猫，以及 KYOTO 标题和边框。透明层用棋盘格表示。本站尚未自己出图。"
+              alt="官方文档示意图：一张京都海报被拆成输入图、补全后的背景、鸟居、坐着的猫，以及 KYOTO 标题和边框。透明层用棋盘格表示。"
               width={1568}
               height={501}
-              caption="图：Gemini API 官方文档里的京都海报拆层示意图。从左到右是输入图、第 0 层补全背景、鸟居、猫、标题和边框。棋盘格是文档用来表示透明区域的底。本站尚未自己出图。"
+              caption="图：Gemini API 官方文档里的京都海报拆层示意图。从左到右是输入图、第 0 层补全背景、鸟居、猫、标题和边框。棋盘格是文档用来表示透明区域的底。下面是本站自己的拆层结果。"
               href={imageDocsUrl}
               link="图像生成文档"
             />
+            <h3>本站实测（2026-12-09）</h3>
+            <p>
+              本站 2026-12-09 在 Gemini App 里实测拆图层可用，没有写代码。原图是本站在 App 里生成的 3:4 海报。拆层用的就是上面那段官方提示词，原文没有改。第 0 层是补全后的背景，鸟居、猫、石灯和标题都去掉了。第 1 到第 3 层是透明 PNG，物体留在原来的位置和大小。标题层里有 KYOTO 和 JAPAN。透明层下面的棋盘格是网页垫底。官方文档没有写 App 里有拆图层，推出范围可能因账号或地区而不同。开发者仍可以用上面的 API 代码。
+            </p>
+            <div className={styles.layerGrid}>
+              <figure className={`${styles.figure} ${styles.spanAll}`}>
+                <Image src={`${img}/site-kyoto-original.webp`} alt="本站生成的京都海报原图，鸟居、猫、石灯和 KYOTO 标题都在画面里。" width={1050} height={1400} />
+                <figcaption><span>原图</span></figcaption>
+              </figure>
+              <figure className={styles.figure}>
+                <Image src={`${img}/site-kyoto-layer0.webp`} alt="拆层第 0 层：补全后的背景，鸟居、猫、石灯和标题已去掉。" width={1050} height={1400} />
+                <figcaption><span>第 0 层 背景</span></figcaption>
+              </figure>
+              <figure className={`${styles.figure} ${styles.alphaShot}`}>
+                <Image src={`${img}/site-kyoto-layer1.webp`} alt="拆层第 1 层：鸟居留在原位置的透明 PNG。" width={1050} height={1400} />
+                <figcaption><span>第 1 层 鸟居</span></figcaption>
+              </figure>
+              <figure className={`${styles.figure} ${styles.alphaShot}`}>
+                <Image src={`${img}/site-kyoto-layer2.webp`} alt="拆层第 2 层：猫和石灯留在原位置的透明 PNG。" width={1050} height={1400} />
+                <figcaption><span>第 2 层 猫和石灯</span></figcaption>
+              </figure>
+              <figure className={`${styles.figure} ${styles.alphaShot}`}>
+                <Image src={`${img}/site-kyoto-layer3.webp`} alt="拆层第 3 层：KYOTO 和 JAPAN 标题留在原位置的透明 PNG。" width={1050} height={1400} />
+                <figcaption><span>第 3 层 标题</span></figcaption>
+              </figure>
+            </div>
             <p>官方给的拆图层注意事项：</p>
             <ul>
               <li>拆图层时不要设 <code>background: &quot;transparent&quot;</code>，否则底层背景也会变透明；<code>mime_type</code> 设成 <code>&quot;image/png&quot;</code>，第 0 层才会是 PNG。</li>
@@ -472,10 +529,10 @@ export default function NanoBanana3TutorialPage() {
             <pre className={styles.code}>{segmentExample}</pre>
             <Shot
               src={`${img}/espresso-cutout.png`}
-              alt="官方文档示意图：左侧是厨房台面上的红色咖啡机，右侧是把这台咖啡机按原位置抠到透明底上的结果。棋盘格表示透明。本站尚未自己出图。"
+              alt="官方文档示意图：左侧是厨房台面上的红色咖啡机，右侧是把这台咖啡机按原位置抠到透明底上的结果。棋盘格表示透明。"
               width={1400}
               height={591}
-              caption="图：Gemini API 官方文档里的物体分割示意图。左侧是厨房场景，右侧是按原画布位置抠出的红色咖啡机。棋盘格是文档用来表示透明区域的底。本站尚未自己出图。"
+              caption="图：Gemini API 官方文档里的物体分割示意图。左侧是厨房场景，右侧是按原画布位置抠出的红色咖啡机。棋盘格是文档用来表示透明区域的底。下面是本站用杯子做的实测。"
               href={imageDocsUrl}
               link="图像生成文档"
             />
@@ -490,6 +547,45 @@ export default function NanoBanana3TutorialPage() {
             <p>
               改透明 PNG 时想保留透明：继续设 <code>background: &quot;transparent&quot;</code>；想换成新场景：设 <code>background: &quot;opaque&quot;</code>。
             </p>
+            <h3>本站实测（2026-12-09）</h3>
+            <p>
+              本站 2026-12-09 在 Gemini App 里实测，没有写代码。原图是本站在 App 里生成的书桌照片，画面里是一只白色杯子。先只改杯子，再把改完的红杯子抠到透明底上，并留在原来的位置。上面的 API 代码是给开发者的另一种做法。
+            </p>
+            <p>只改杯子的提示词：</p>
+            <blockquote className={styles.code}>{siteMugEditPrompt}</blockquote>
+            <div className={styles.pair}>
+              <Shot
+                src={`${img}/site-desk-original.webp`}
+                alt="本站生成的书桌照片，台面上是一只白色杯子。"
+                width={1400}
+                height={1050}
+                caption="原图：白色杯子。"
+              />
+              <Shot
+                src={`${img}/site-desk-red-mug.webp`}
+                alt="同一张书桌照片，杯子改成了红色陶瓷，其余场景还在，杯子形状略有变化。"
+                width={1400}
+                height={1050}
+                caption="只改杯子之后：场景留着，杯子变成红色陶瓷，形状也略有变化。"
+              />
+            </div>
+            <p>抠出杯子的提示词：</p>
+            <blockquote className={styles.code}>{siteMugExtractPrompt}</blockquote>
+            <Shot
+              src={`${img}/site-mug-extracted.webp`}
+              alt="红色杯子按原位置抠到透明底上，周围是网页垫的棋盘格。"
+              width={1400}
+              height={1050}
+              caption="抠出的红色杯子，留在原来的位置。棋盘格是网页垫底。原文件是 RGBA PNG。"
+              alpha
+            />
+            <h3 id="findings">实测结论</h3>
+            <ul>
+              <li>透明通道是真的：结果是带 alpha 的 RGBA PNG，不是把棋盘格画进画面。</li>
+              <li>拆出来的图层留在原来的位置和大小。</li>
+              <li>第 0 层把被去掉的前景补全了，背景是干净的。</li>
+              <li>只改杯子时，场景其余部分留着，但杯子的形状略有变化。</li>
+            </ul>
           </section>
 
           <section className={styles.section} id="sprite">
@@ -512,7 +608,7 @@ export default function NanoBanana3TutorialPage() {
           <section className={styles.section} id="pipeline">
             <h2>6. 游戏素材全流程（把上面几招串起来）</h2>
             <p className={styles.note}>
-              这一节是本站按官方功能整理的流程建议，没有整套跑过（未实测）。
+              透明底、拆图层、只改/只抠单个物体，本站 2026-12-09 在 Gemini App 里已有结果图，没有写代码。sprite 小工具、视差页面和 8K 放大没有整套跑过（未实测）。
             </p>
             <ol className={styles.steps}>
               <li>
@@ -531,7 +627,7 @@ export default function NanoBanana3TutorialPage() {
                 <strong>做 UI 图标和道具</strong>：透明底生成图标，或从画面里抠出道具。
               </li>
               <li>
-                <strong>放大</strong>：需要高清时用直接放大（<code>task: &quot;upscale&quot;</code>）到 2K、4K 或 8K。最高可放大到 8K。放大到 8K 要求输入至少是 2K 档；4K、8K 放大建议客户端超时 300 秒以上。
+                <strong>放大</strong>：需要高清时用直接放大（<code>task: &quot;upscale&quot;</code>）到 2K、4K 或 8K。最高可放大到 8K。放大到 8K 要求输入至少是 2K 档；4K、8K 放大建议客户端超时 300 秒以上。8K 放大本站未测。
               </li>
               <li>
                 <strong>检查和标注</strong>：生成的图带 SynthID 水印和 C2PA 凭证。发视频或文章时，按平台要求标注 AI 生成内容。

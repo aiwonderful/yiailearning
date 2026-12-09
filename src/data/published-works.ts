@@ -43,7 +43,7 @@ export const publishedWorks: readonly PublishedWork[] = [
   {
     id: 'nano-banana-3-tutorial',
     href: '/nano-banana-3-tutorial',
-    title: 'Nano Banana 3 教程',
+    title: 'Nano Banana 3 实测',
     kind: 'tutorial',
     publishedAt: '2026-12-09',
     updatedAt: '2026-12-09',

@@ -195,7 +195,9 @@ describe('homepage stats', () => {
     expect(qwenPage).toContain('GGUF 一节核对于 2026-12-06');
     const nanoPage = read('src/app/nano-banana-3-tutorial/page.tsx');
     expect(nanoPage).toContain('材料核对于 2026-12-09');
-    expect(nanoPage).toContain('本站尚未自己出图');
+    expect(nanoPage).toContain('本站 2026-12-09 在 Gemini App 里、不写代码，实测了透明底、拆图层、只改/只抠单个物体');
+    expect(nanoPage).toContain('在 Gemini App 里实测拆图层可用');
+    expect(nanoPage).not.toContain('本站尚未自己出图');
     expect(read('src/data/loop-engineering.md')).toContain('资料核验日期：2026-06-28');
     expect(publishedWorks.find((work) => work.id === 'loop-engineer')?.lastVerified).toBe('2026-06-28');
     expect(read('src/data/grok-bot-study-guide.json')).toContain('"updated_at": "2026-10-19"');

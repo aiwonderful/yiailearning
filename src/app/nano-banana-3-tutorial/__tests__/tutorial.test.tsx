@@ -28,11 +28,20 @@ it('publishes the Nano Banana 3 tutorial from official docs, without claiming a 
 
   expect(page).toContain('canonical: pageUrl');
   expect(page).toContain('summary_large_image');
-  expect(page).toContain('Nano Banana 3 教程：一句话拆图层、出透明底，做游戏素材全流程');
-  expect(page).not.toContain('Nano Banana 3 实测');
+  expect(page).toContain('Nano Banana 3 实测：一句话拆图层、出透明底，做游戏素材全流程');
+  expect(page).not.toContain('Nano Banana 3 教程：一句话拆图层');
   expect(page).toContain('材料核对于 2026-12-09');
-  expect(page).toContain('步骤按官方文档整理');
-  expect(page).toContain('本站尚未自己出图');
+  expect(page).toContain('本站 2026-12-09 在 Gemini App 里、不写代码，实测了透明底、拆图层、只改/只抠单个物体');
+  expect(page).toContain('在 Gemini App 里实测拆图层可用');
+  expect(page).toContain('推出范围可能因账号或地区而不同');
+  expect(page).toContain('8K 放大本站未测');
+  expect(page).not.toContain('本站尚未自己出图');
+  expect(page).toContain('A brass steampunk compass game icon with crisp silhouette edges, isolated on a transparent background, no white outline, no outer glow, no drop shadow.');
+  expect(page).toContain('A cute chibi fox adventurer with a green scarf and a small backpack, full body, side view, 2D game character style, isolated on a transparent background.');
+  expect(page).toContain('Change only the coffee mug to a red ceramic mug. Keep everything else exactly the same.');
+  expect(page).toContain('Segment and extract only the coffee mug onto a transparent background. Keep its original position, scale and edge detail. Remove everything else.');
+  expect(page).toContain('杯子的形状略有变化');
+  expect(page).toContain('实测结论');
   expect(page).toContain('最高可放大到 8K');
   expect(page).not.toContain('原生 8K');
   expect(page).not.toContain('native 8K');
@@ -80,15 +89,17 @@ it('publishes the Nano Banana 3 tutorial from official docs, without claiming a 
   const homeQwen = home.indexOf('href="/qwen4-35b-a3b-local-mac-api-guide"');
   expect(homeCard).toBeGreaterThan(-1);
   expect(homeCard).toBeLessThan(homeQwen);
-  expect(home).toContain('教程 · Nano Banana 3');
-  expect(home).toContain('阅读 Nano Banana 3 教程 →');
-  expect(home).toContain('本站尚未自己出图');
+  expect(home).toContain('实测教程 · Nano Banana 3');
+  expect(home).toContain('阅读 Nano Banana 3 实测 →');
+  expect(home).toContain('8K 放大本站未测');
+  expect(home).not.toContain('本站尚未自己出图');
 
   const resourcesCard = resources.indexOf('href="/nano-banana-3-tutorial"');
   const resourcesQwen = resources.indexOf('href="/qwen4-35b-a3b-local-mac-api-guide"');
   expect(resourcesCard).toBeGreaterThan(-1);
   expect(resourcesCard).toBeLessThan(resourcesQwen);
-  expect(resources).toContain('阅读 Nano Banana 3 教程 →');
+  expect(resources).toContain('阅读 Nano Banana 3 实测 →');
+  expect(resources).not.toContain('本站尚未自己出图');
 
   for (const url of [
     'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/',
@@ -113,6 +124,16 @@ it('publishes the Nano Banana 3 tutorial from official docs, without claiming a 
     'compass-transparent.png',
     'kyoto-layers.png',
     'espresso-cutout.png',
+    'site-compass.webp',
+    'site-fox.webp',
+    'site-kyoto-original.webp',
+    'site-kyoto-layer0.webp',
+    'site-kyoto-layer1.webp',
+    'site-kyoto-layer2.webp',
+    'site-kyoto-layer3.webp',
+    'site-desk-original.webp',
+    'site-desk-red-mug.webp',
+    'site-mug-extracted.webp',
   ]) {
     const image = path.join(root, 'public/images/nano-banana-3-tutorial', file);
     expect(fs.existsSync(image)).toBe(true);
