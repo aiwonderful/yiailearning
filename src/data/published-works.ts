@@ -41,6 +41,15 @@ function uniqueCategories(cases: ReadonlyArray<{ category?: string }>): string[]
 
 export const publishedWorks: readonly PublishedWork[] = [
   {
+    id: 'minimax-m4',
+    href: '/minimax-m4',
+    title: 'MiniMax M4 是什么',
+    kind: 'model-guide',
+    publishedAt: '2026-12-09',
+    updatedAt: '2026-12-09',
+    tags: ['MiniMax M4', 'MiniMax', 'API', '大模型'],
+  },
+  {
     id: 'nano-banana-3-tutorial',
     href: '/nano-banana-3-tutorial',
     title: 'Nano Banana 3 实测',

@@ -32,6 +32,7 @@ function readPublishedPosts(): PostSummary[] {
 }
 
 const requiredWorkIds = [
+  'minimax-m4',
   'nano-banana-3-tutorial',
   'qwen4-35b-a3b-local-mac-api-guide',
   'antigravity-remote-agents-browser-automations-swarm',
@@ -161,12 +162,18 @@ describe('homepage stats', () => {
       expect(contentActivityDay(work) >= work.publishedAt).toBe(true);
     }
 
-    expect(stats.publishedCount).toBe(28);
+    expect(stats.publishedCount).toBe(29);
     expect(stats.publishedCount).toBe(posts.length + publishedWorks.length);
-    expect(stats.tagCount).toBe(107);
+    expect(stats.tagCount).toBe(110);
     expect(stats.tagCount).toBeGreaterThan(postOnly.tagCount);
     expect(stats.latestUpdateDay).toBe('2026-12-09');
     expect(stats.latestUpdateLabel).toBe('12月9日');
+
+    const minimax = publishedWorks.find((work) => work.id === 'minimax-m4');
+    expect(minimax?.kind).toBe('model-guide');
+    expect(minimax?.publishedAt).toBe('2026-12-09');
+    expect(minimax?.updatedAt).toBe('2026-12-09');
+    expect(contentActivityDay(minimax!)).toBe('2026-12-09');
 
     const nano = publishedWorks.find((work) => work.id === 'nano-banana-3-tutorial');
     expect(nano?.kind).toBe('tutorial');
@@ -193,6 +200,10 @@ describe('homepage stats', () => {
     const read = (relativePath: string) => fs.readFileSync(path.join(root, relativePath), 'utf8');
     const qwenPage = read('src/app/qwen4-35b-a3b-local-mac-api-guide/page.tsx');
     expect(qwenPage).toContain('GGUF 一节核对于 2026-12-06');
+    const m4Page = read('src/app/minimax-m4/page.tsx');
+    expect(m4Page).toContain('材料核对于 2026-12-09');
+    expect(m4Page).toContain('本站没有自己调用过 MiniMax M4');
+    expect(m4Page).not.toContain('实测');
     const nanoPage = read('src/app/nano-banana-3-tutorial/page.tsx');
     expect(nanoPage).toContain('材料核对于 2026-12-09');
     expect(nanoPage).toContain('本站 2026-12-09 在 Gemini App 里、不写代码，实测了透明底、拆图层、只改/只抠单个物体');
