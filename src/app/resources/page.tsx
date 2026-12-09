@@ -58,6 +58,13 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <Link href="/nano-banana-3-tutorial" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>教程 · Nano Banana 3</span><span>拆图层 / 透明底 / 游戏素材</span></div>
+        <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">一句话拆图层、出透明底，做游戏素材。</h2>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">Google 2026-12-08 发布 Nano Banana 3。按官方文档整理 Gemini App、AI Studio 和 API 的入口，给出拆图层、透明底、抠单个物体的步骤，以及 fofr 的 sprite 提示词。1K、2K、4K 与 2.1 同价，最高可放大到 8K。本站尚未自己出图。</p>
+        <span className="mt-6 inline-block border-b border-[#d6b47b] pb-1 text-base text-[#e9bf78]">阅读 Nano Banana 3 教程 →</span>
+      </Link>
+
       <Link href="/qwen4-35b-a3b-local-mac-api-guide" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新快讯 · Qwen</span><span>Qwen4-35B-A3B / 本地 / API</span></div>
         <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">Qwen4-35B-A3B 开源了：3B 激活、100 万上下文，Mac 能跑，API 也很便宜。</h2>
