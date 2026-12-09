@@ -20,6 +20,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticUrls = [
     {
+      url: `${siteConfig.url}/nano-banana-3-tutorial`,
+      lastModified: new Date('2026-12-09'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
       url: `${siteConfig.url}/qwen4-35b-a3b-local-mac-api-guide`,
       lastModified: new Date('2026-12-06'),
       changeFrequency: 'monthly' as const,

@@ -41,6 +41,15 @@ function uniqueCategories(cases: ReadonlyArray<{ category?: string }>): string[]
 
 export const publishedWorks: readonly PublishedWork[] = [
   {
+    id: 'nano-banana-3-tutorial',
+    href: '/nano-banana-3-tutorial',
+    title: 'Nano Banana 3 实测',
+    kind: 'tutorial',
+    publishedAt: '2026-12-09',
+    updatedAt: '2026-12-09',
+    tags: ['Nano Banana 3', 'Gemini', '图像生成', '游戏素材'],
+  },
+  {
     id: 'qwen4-35b-a3b-local-mac-api-guide',
     href: '/qwen4-35b-a3b-local-mac-api-guide',
     title: 'Qwen4-35B-A3B 开源上手',

@@ -32,6 +32,7 @@ function readPublishedPosts(): PostSummary[] {
 }
 
 const requiredWorkIds = [
+  'nano-banana-3-tutorial',
   'qwen4-35b-a3b-local-mac-api-guide',
   'antigravity-remote-agents-browser-automations-swarm',
   'notebooklm-api-mcp-codex-antigravity',
@@ -160,12 +161,18 @@ describe('homepage stats', () => {
       expect(contentActivityDay(work) >= work.publishedAt).toBe(true);
     }
 
-    expect(stats.publishedCount).toBe(27);
+    expect(stats.publishedCount).toBe(28);
     expect(stats.publishedCount).toBe(posts.length + publishedWorks.length);
-    expect(stats.tagCount).toBe(104);
+    expect(stats.tagCount).toBe(107);
     expect(stats.tagCount).toBeGreaterThan(postOnly.tagCount);
-    expect(stats.latestUpdateDay).toBe('2026-12-06');
-    expect(stats.latestUpdateLabel).toBe('12月6日');
+    expect(stats.latestUpdateDay).toBe('2026-12-09');
+    expect(stats.latestUpdateLabel).toBe('12月9日');
+
+    const nano = publishedWorks.find((work) => work.id === 'nano-banana-3-tutorial');
+    expect(nano?.kind).toBe('tutorial');
+    expect(nano?.publishedAt).toBe('2026-12-09');
+    expect(nano?.updatedAt).toBe('2026-12-09');
+    expect(contentActivityDay(nano!)).toBe('2026-12-09');
 
     const qwen = publishedWorks.find((work) => work.id === 'qwen4-35b-a3b-local-mac-api-guide');
     expect(qwen?.publishedAt).toBe('2026-12-05');
@@ -186,6 +193,11 @@ describe('homepage stats', () => {
     const read = (relativePath: string) => fs.readFileSync(path.join(root, relativePath), 'utf8');
     const qwenPage = read('src/app/qwen4-35b-a3b-local-mac-api-guide/page.tsx');
     expect(qwenPage).toContain('GGUF 一节核对于 2026-12-06');
+    const nanoPage = read('src/app/nano-banana-3-tutorial/page.tsx');
+    expect(nanoPage).toContain('材料核对于 2026-12-09');
+    expect(nanoPage).toContain('本站 2026-12-09 在 Gemini App 里、不写代码，实测了透明底、拆图层、只改/只抠单个物体');
+    expect(nanoPage).toContain('在 Gemini App 里实测拆图层可用');
+    expect(nanoPage).not.toContain('本站尚未自己出图');
     expect(read('src/data/loop-engineering.md')).toContain('资料核验日期：2026-06-28');
     expect(publishedWorks.find((work) => work.id === 'loop-engineer')?.lastVerified).toBe('2026-06-28');
     expect(read('src/data/grok-bot-study-guide.json')).toContain('"updated_at": "2026-10-19"');
