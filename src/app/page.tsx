@@ -246,6 +246,18 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <Link href="/minimax-m4" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] shadow-soft md:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]">
+          <span>新快讯 · MiniMax M4</span>
+          <span>2.74T / 100 万上下文 / API 上手</span>
+        </div>
+        <h2 className="mt-5 font-serif text-2xl font-black leading-relaxed md:text-3xl">MiniMax M4 是什么：2.74T 参数、100 万上下文，API 快速上手。</h2>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">
+          MiniMax 2026-12-03 发布 MiniMax M4：总参数 2.74 万亿、每 token 激活 660 亿、100 万 token 上下文。按官方博客、API 文档和技术报告整理规格、官方入口、MiniMax M4 API 和价格。截至 2026-12-09 权重和许可证都还没发布。本站没有自己调用过 MiniMax M4。
+        </p>
+        <span className="mt-6 inline-block border-b border-[#d6b47b] pb-1 text-base text-[#e9bf78]">阅读 MiniMax M4 介绍 →</span>
+      </Link>
+
       <Link href="/nano-banana-3-tutorial" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] shadow-soft md:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]">
           <span>实测教程 · Nano Banana 3</span>
