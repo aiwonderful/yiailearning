@@ -454,6 +454,9 @@ Full workflow, prompts and the free template below.`}</blockquote>
               <li>线程里一条关于倒放会卡的回复，在 280 字处被截断，后半句没有拿到。原帖未说明。作者只回了 that&apos;s a good tip。他自己的做法仍是每 4 帧一个关键帧。</li>
             </ul>
             <p>
+              另一篇按公开帖整理的 AI 视频流程，见 <Link href="/kling-scifi-short-tutorial">Kling 科幻短片上手教程</Link>。那篇讲的是机甲短片的六步，不是这条滚动落地页。
+            </p>
+            <p>
               <Link href="/resources">返回资料库</Link>
             </p>
           </section>

@@ -20,6 +20,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticUrls = [
     {
+      url: `${siteConfig.url}/kling-scifi-short-tutorial`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
       url: `${siteConfig.url}/minimax-m4`,
       lastModified: new Date('2026-12-09'),
       changeFrequency: 'monthly' as const,

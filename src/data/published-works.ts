@@ -41,6 +41,15 @@ function uniqueCategories(cases: ReadonlyArray<{ category?: string }>): string[]
 
 export const publishedWorks: readonly PublishedWork[] = [
   {
+    id: 'kling-scifi-short-tutorial',
+    href: '/kling-scifi-short-tutorial',
+    title: 'Kling 科幻短片上手教程',
+    kind: 'tutorial',
+    publishedAt: '2026-12-26',
+    updatedAt: '2026-12-26',
+    tags: ['Kling 4.5', 'GPT 6.3', 'Opus 5.6', 'AI 视频', '科幻短片', '首尾帧'],
+  },
+  {
     id: 'minimax-m4',
     href: '/minimax-m4',
     title: 'MiniMax M4 是什么',
