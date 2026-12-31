@@ -4118,5 +4118,89 @@
         "label": "受访者披露的开业头 75 天纯堂食营业额"
       }
     ]
+  },
+  {
+    "slug": "xiwen-ai-knowledge-store-first-month",
+    "title": "昔文卖知识库首月变现超 9900 元，第一款产品从 9.9 元卖起",
+    "author": "昔文siven",
+    "authorAvatar": "https://search01.shengcaiyoushu.com/upload/avatar/FgnkEQOobmr5qCoDwJJT0P8_jfrW",
+    "status": "published",
+    "rank": 140,
+    "publishedAt": "2026-11-27T14:45:29.000Z",
+    "topics": [
+      "product"
+    ],
+    "summary": "昔文做第二个账号时，第一款 AI 知识库只卖 9.9 元。有人买了，昔文才开始往上调价，后来平均每笔订单在 40 元左右。新号做起来的头一个月，知识库卖了 9900 多元。更让昔文意外的是，有一次停更半个月，打开后台，销量还跟平时一样。",
+    "ctaCopy": "昔文在生财精华帖里回顾了几次调价后的反馈，也谈了为什么有的笔记带来关注，有的能带来订单。",
+    "questions": [
+      "哪类读者愿意为知识库付费？",
+      "第一次涨价时，买家有什么反应？",
+      "高阅读量的笔记为什么卖不动商品？",
+      "停更半个月，订单从哪里来？"
+    ],
+    "quotes": [],
+    "resultLabel": "超 9900 元 · 第二个账号首月知识库销售金额，未披露净利润",
+    "results": [
+      {
+        "value": "超 9900 元",
+        "label": "第二个账号首月知识库销售金额，未披露净利润"
+      }
+    ]
+  },
+  {
+    "slug": "lushu-ye-ai-commerce-team-revenue",
+    "title": "鹿书野和蛋哥用 AI 辅助做视频带货，一年多佣金和商单营收超 100 万元",
+    "author": "鹿书野",
+    "authorAvatar": "https://search01.shengcaiyoushu.com/upload/avatar/FlgG0aeei56BkulEumD3dGY8eiM8",
+    "status": "published",
+    "rank": 141,
+    "publishedAt": "2026-12-29T05:57:43.000Z",
+    "topics": [
+      "content"
+    ],
+    "summary": "鹿书野刚做视频带货时，很多活都得自己干。后来和蛋哥一起带团队，才把反复做的内容工作逐渐交给 AI。一年多下来，两人复盘时列了两笔账。观众买走的商品总额超过 3000 万元，团队拿到的带货佣金和视频商单合计营收超过 100 万元。",
+    "ctaCopy": "鹿书野在生财精华帖里讲了从单干到带团队的变化，也回顾了团队什么时候才开始让 AI 承担内容生产。",
+    "questions": [
+      "一个人做视频时最耗时间的环节是什么？",
+      "团队什么时候开始接手日常工作？",
+      "哪些工作后来交给了 AI？",
+      "商品成交额和团队营收相差多少？"
+    ],
+    "quotes": [],
+    "resultLabel": "超 100 万元 · 一年多团队带货佣金与商单总营收，未扣成本",
+    "results": [
+      {
+        "value": "超 100 万元",
+        "label": "一年多团队带货佣金与商单总营收，未扣成本"
+      }
+    ]
+  },
+  {
+    "slug": "yiming-ai-upwork-contract",
+    "title": "一鸣从 100 美元测试单起步，和同一位客户累计签约 75600 美元",
+    "author": "一鸣",
+    "authorAvatar": "https://search01.shengcaiyoushu.com/upload/avatar/FkSrFLUlenQxAiaXzcHhOT-gQIgQ",
+    "status": "published",
+    "rank": 142,
+    "publishedAt": "2026-12-28T14:43:20.000Z",
+    "topics": [
+      "overseas"
+    ],
+    "summary": "失业后，一鸣开始学 AI 自动化。为了录一段不到一分钟的英文自我介绍，他从早上七点录到半夜，几个月后发现只有一个人看过。后来，一位美国客户最关心的是系统出错能不能被发现。一鸣的演示打动了她。从第一笔 100 美元测试费到年底，两人累计签约 75600 美元。",
+    "ctaCopy": "一鸣在生财精华帖里回顾了第一次让客户愿意付费的演示，也谈到英语还不熟练时怎样让客户看懂交付结果。",
+    "questions": [
+      "英文自我介绍为什么没带来预想中的机会？",
+      "第一位客户最担心哪种故障？",
+      "测试单完成后，合作发生了什么变化？",
+      "合同金额里哪些已经明确收到？"
+    ],
+    "quotes": [],
+    "resultLabel": "75600 美元 · 截至年底同一客户累计合同金额，实际回款总额未披露",
+    "results": [
+      {
+        "value": "75600 美元",
+        "label": "截至年底同一客户累计合同金额，实际回款总额未披露"
+      }
+    ]
   }
 ]
