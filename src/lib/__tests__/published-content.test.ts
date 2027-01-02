@@ -32,6 +32,7 @@ function readPublishedPosts(): PostSummary[] {
 }
 
 const requiredWorkIds = [
+  'kling-scifi-short-tutorial',
   'minimax-m4',
   'nano-banana-3-tutorial',
   'qwen4-35b-a3b-local-mac-api-guide',
@@ -148,10 +149,10 @@ describe('homepage stats', () => {
     const slugs = posts.map((post) => post.slug);
     expect(slugs).not.toContain('记账');
     expect(slugs).not.toContain('_content-template');
-    expect(postOnly.publishedCount).toBe(8);
-    expect(postOnly.tagCount).toBe(30);
-    expect(postOnly.latestUpdateDay).toBe('2026-11-05');
-    expect(postOnly.latestUpdateLabel).toBe('11月5日');
+    expect(postOnly.publishedCount).toBe(9);
+    expect(postOnly.tagCount).toBe(34);
+    expect(postOnly.latestUpdateDay).toBe('2026-12-10');
+    expect(postOnly.latestUpdateLabel).toBe('12月10日');
 
     expect(ids).toEqual(expect.arrayContaining(requiredWorkIds));
     expect(new Set(ids).size).toBe(ids.length);
@@ -162,12 +163,18 @@ describe('homepage stats', () => {
       expect(contentActivityDay(work) >= work.publishedAt).toBe(true);
     }
 
-    expect(stats.publishedCount).toBe(29);
+    expect(stats.publishedCount).toBe(31);
     expect(stats.publishedCount).toBe(posts.length + publishedWorks.length);
-    expect(stats.tagCount).toBe(110);
+    expect(stats.tagCount).toBe(119);
     expect(stats.tagCount).toBeGreaterThan(postOnly.tagCount);
-    expect(stats.latestUpdateDay).toBe('2026-12-09');
-    expect(stats.latestUpdateLabel).toBe('12月9日');
+    expect(stats.latestUpdateDay).toBe('2026-12-26');
+    expect(stats.latestUpdateLabel).toBe('12月26日');
+
+    const kling = publishedWorks.find((work) => work.id === 'kling-scifi-short-tutorial');
+    expect(kling?.kind).toBe('tutorial');
+    expect(kling?.publishedAt).toBe('2026-12-26');
+    expect(kling?.updatedAt).toBe('2026-12-26');
+    expect(contentActivityDay(kling!)).toBe('2026-12-26');
 
     const minimax = publishedWorks.find((work) => work.id === 'minimax-m4');
     expect(minimax?.kind).toBe('model-guide');
@@ -200,6 +207,11 @@ describe('homepage stats', () => {
     const read = (relativePath: string) => fs.readFileSync(path.join(root, relativePath), 'utf8');
     const qwenPage = read('src/app/qwen4-35b-a3b-local-mac-api-guide/page.tsx');
     expect(qwenPage).toContain('GGUF 一节核对于 2026-12-06');
+    const klingPage = read('src/app/kling-scifi-short-tutorial/page.tsx');
+    expect(klingPage).toContain('材料核对于 2026-12-26');
+    expect(klingPage).toContain('本站没有自己跑过这套流程');
+    expect(klingPage).toContain('上手教程 · 2026-12-26');
+    expect(klingPage).not.toContain('实测');
     const m4Page = read('src/app/minimax-m4/page.tsx');
     expect(m4Page).toContain('材料核对于 2026-12-09');
     expect(m4Page).toContain('本站没有自己调用过 MiniMax M4');

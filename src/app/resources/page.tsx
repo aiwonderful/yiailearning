@@ -58,6 +58,13 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <Link href="/kling-scifi-short-tutorial" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>上手教程 · Kling 4.5</span><span>GPT 6.3 / 可灵 / Opus 5.6</span></div>
+        <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">零剪辑基础 2 天拍出 AI 科幻短片：Kling 4.5、GPT 6.3 和 Opus 5.6 六步工作流。</h2>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[#d4d9cc]">按 @jiroucaigou 公开的六步整理：定方向、写剧本和时长、用 GPT 6.3 出参考图、写分镜、用可灵 4.5 先出草稿再提高画质，最后用 Opus 5.6 剪辑配乐。案例与画面版权归 @jiroucaigou，本文仅使用静帧。本站没有自己跑过这套流程。</p>
+        <span className="mt-6 inline-block border-b border-[#d6b47b] pb-1 text-base text-[#e9bf78]">阅读 Kling 科幻短片上手教程 →</span>
+      </Link>
+
       <Link href="/minimax-m4" className="group block rounded-[1.75rem] border border-[#4b5546] bg-[#202920] p-7 text-[#f8f6ec] md:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#d6b47b]"><span>新快讯 · MiniMax M4</span><span>2.74T / 100 万上下文 / API 上手</span></div>
         <h2 className="mt-5 text-2xl font-semibold leading-relaxed md:text-3xl">MiniMax M4 是什么：2.74T 参数、100 万上下文，API 快速上手。</h2>
